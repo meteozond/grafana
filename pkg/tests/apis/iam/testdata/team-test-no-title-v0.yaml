@@ -4,7 +4,7 @@ metadata:
   name: no-title-team
 spec:
   title: ""
-  email: notitle@example.com
+  email: notitle@email.ignore
   provisioned: false
 
 

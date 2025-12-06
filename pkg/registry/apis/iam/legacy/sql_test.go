@@ -451,7 +451,7 @@ func TestIdentityQueries(t *testing.T) {
 					Data: createTeam(&CreateTeamCommand{
 						UID:           "team-1",
 						Name:          "Team 1",
-						Email:         "team1@example.com",
+						Email:         "team1@email.ignore",
 						IsProvisioned: false,
 						OrgID:         1,
 						Created:       legacysql.NewDBTime(time.Date(2023, 1, 1, 12, 0, 0, 0, time.UTC)),
@@ -463,7 +463,7 @@ func TestIdentityQueries(t *testing.T) {
 					Data: createTeam(&CreateTeamCommand{
 						UID:           "team-2",
 						Name:          "Team 2",
-						Email:         "team2@example.com",
+						Email:         "team2@email.ignore",
 						IsProvisioned: true,
 						ExternalUID:   "team-2-uid",
 						OrgID:         1,
@@ -478,7 +478,7 @@ func TestIdentityQueries(t *testing.T) {
 					Data: updateTeam(&UpdateTeamCommand{
 						UID:           "team-1",
 						Name:          "Team 1",
-						Email:         "team1@example.com",
+						Email:         "team1@email.ignore",
 						IsProvisioned: true,
 						ExternalUID:   "team-1-uid",
 						Updated:       legacysql.NewDBTime(time.Date(2023, 1, 1, 12, 0, 0, 0, time.UTC)),
@@ -520,7 +520,7 @@ func TestIdentityQueries(t *testing.T) {
 					Name: "create_user_basic",
 					Data: createUser(&CreateUserCommand{
 						UID:           "user-1",
-						Email:         "user1@example.com",
+						Email:         "user1@email.ignore",
 						Login:         "user1",
 						Name:          "User One",
 						OrgID:         1,
@@ -540,7 +540,7 @@ func TestIdentityQueries(t *testing.T) {
 					Name: "create_user_admin",
 					Data: createUser(&CreateUserCommand{
 						UID:           "admin-1",
-						Email:         "admin@example.com",
+						Email:         "admin@email.ignore",
 						Login:         "admin",
 						Name:          "Admin User",
 						OrgID:         2,
@@ -593,7 +593,7 @@ func TestIdentityQueries(t *testing.T) {
 					Data: updateUser(&UpdateUserCommand{
 						UID:           "user-1",
 						Login:         "newuser1",
-						Email:         "newuser1@example.com",
+						Email:         "newuser1@email.ignore",
 						Name:          "New User One",
 						IsAdmin:       true,
 						IsDisabled:    true,

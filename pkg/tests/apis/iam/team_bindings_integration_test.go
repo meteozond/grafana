@@ -392,7 +392,7 @@ func doTeamBindingCRUDTestsUsingTheLegacyAPIs(t *testing.T, helper *apis.K8sTest
 		// Create a team using legacy API
 		legacyTeamPayload := `{
 			"name": "Test Team Legacy",
-			"email": "testteamlegacy@example.com"
+			"email": "testteamlegacy@email.ignore"
 		}`
 
 		type legacyTeamResponse struct {
@@ -414,7 +414,7 @@ func doTeamBindingCRUDTestsUsingTheLegacyAPIs(t *testing.T, helper *apis.K8sTest
 		// Create a user using legacy API
 		legacyUserPayload := `{
 			"name": "Test User 2",
-			"email": "testuser2@example.com",
+			"email": "testuser2@email.ignore",
 			"login": "testuser2",
 			"password": "password123"
 		}`

@@ -9,7 +9,7 @@ const props = {
   disabled: false,
   user: {
     login: 'admin',
-    email: 'email@example.com',
+    email: 'email@email.ignore',
     uid: 'uid',
     avatarUrl: 'avatarURL',
     lastSeenAt: 'lastSeenAt',

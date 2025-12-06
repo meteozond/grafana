@@ -31,7 +31,7 @@ func TestCreateDashboardSnapshot_DashboardNotFound(t *testing.T) {
 		OrgID:  1,
 		Login:  "testuser",
 		Name:   "Test User",
-		Email:  "test@example.com",
+		Email:  "test@email.ignore",
 	}
 	dashboard := &common.Unstructured{}
 	dashboardData := map[string]interface{}{

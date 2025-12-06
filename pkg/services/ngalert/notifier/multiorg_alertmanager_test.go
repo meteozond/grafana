@@ -253,7 +253,7 @@ func TestMultiOrgAlertmanager_ActivateHistoricalConfiguration(t *testing.T) {
 	require.Equal(t, defaultConfig, cfgs[3].AlertmanagerConfiguration)
 
 	// Now let's save a new config for org 2.
-	newConfig := `{"template_files":null,"alertmanager_config":{"route":{"receiver":"grafana-default-email","group_by":["grafana_folder","alertname"]},"receivers":[{"name":"grafana-default-email","grafana_managed_receiver_configs":[{"uid":"","name":"some other name","type":"email","disableResolveMessage":false,"settings":{"addresses":"\u003cexample@email.com\u003e"}}]}]}}`
+	newConfig := `{"template_files":null,"alertmanager_config":{"route":{"receiver":"grafana-default-email","group_by":["grafana_folder","alertname"]},"receivers":[{"name":"grafana-default-email","grafana_managed_receiver_configs":[{"uid":"","name":"some other name","type":"email","disableResolveMessage":false,"settings":{"addresses":"\u003cexample@email.ignore\u003e"}}]}]}}`
 	am, err := mam.alertmanagerForOrg(2)
 	require.NoError(t, err)
 
@@ -423,7 +423,7 @@ var defaultConfig = `
 						"type": "email",
 						"disableResolveMessage": false,
 						"settings": {
-							"addresses": "\u003cexample@email.com\u003e"
+							"addresses": "\u003cexample@email.ignore\u003e"
 						}
 					}
 				]
@@ -444,7 +444,7 @@ var brokenConfig = `
 				"name": "slack receiver",
 				"type": "slack",
 				"settings": {
-					"addresses": "<example@email.com>"
+					"addresses": "<example@email.ignore>"
 					"url": "�r_��q/b�����p@ⱎȏ =��@ӹtd>Rú�H��           �;�@Uf��0�\k2*jh�}Íu�)"2�F6]�}r��R�b�d�J;��S퓧��$��",
 					"recipient": "#graphana-metrics",
 				}

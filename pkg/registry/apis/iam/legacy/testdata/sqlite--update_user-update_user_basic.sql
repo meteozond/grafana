@@ -2,7 +2,7 @@
 UPDATE "grafana"."user"
 SET
   login = 'newuser1',
-  email = 'newuser1@example.com',
+  email = 'newuser1@email.ignore',
   name = 'New User One',
   is_admin = TRUE,
   is_disabled = TRUE,

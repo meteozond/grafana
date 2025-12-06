@@ -100,7 +100,7 @@
       "title-user-permission": "Autorisation de l’utilisateur"
     },
     "kerberos": {
-      "username-message": "Utilisez le format <1>user@EXAMPLE.COM</1>. Le domaine est dérivé du nom d’utilisateur."
+      "username-message": "Utilisez le format <1>user@email.ignore</1>. Le domaine est dérivé du nom d’utilisateur."
     },
     "kerberos-advanced-settings": {
       "description-dns-lookup-kdc": "Indiquez si les enregistrements DNS « SRV » doivent être utilisés pour localiser les KDC et d’autres serveurs pour un domaine. La valeur par défaut est <1>{{default}}</1>.",
@@ -119,7 +119,7 @@
       "label-keytab": "Windows AD : keytab",
       "label-keytab-file-path": "Chemin du fichier keytab",
       "label-username": "Nom d'utilisateur",
-      "placeholder-username": "name@EXAMPLE.COM",
+      "placeholder-username": "name@email.ignore",
       "required-credential-cache-file-path": "Un chemin du fichier de cache d’identifiant est requis",
       "required-credential-cache-path": "Un chemin du cache d’identifiant est requis",
       "required-username": "Un nom d’utilisateur est requis"

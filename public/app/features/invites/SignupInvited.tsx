@@ -105,7 +105,7 @@ export const SignupInvitedPage = () => {
               >
                 <Input
                   // eslint-disable-next-line @grafana/i18n/no-untranslated-strings
-                  placeholder="email@example.com"
+                  placeholder="email@email.ignore"
                   {...register('email', {
                     required: 'Email is required',
                     pattern: {

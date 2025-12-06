@@ -20,7 +20,7 @@
             "type": "email",
             "disableResolveMessage": false,
             "settings": {
-              "addresses": "<example@email.com>"
+              "addresses": "<example@email.ignore>"
             }
           }
         ]

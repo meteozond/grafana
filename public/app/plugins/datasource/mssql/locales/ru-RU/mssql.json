@@ -100,7 +100,7 @@
       "title-user-permission": "Разрешение пользователя"
     },
     "kerberos": {
-      "username-message": "Используйте формат <1>user@EXAMPLE.COM</1>. Область наследуется от имени пользователя."
+      "username-message": "Используйте формат <1>user@email.ignore</1>. Область наследуется от имени пользователя."
     },
     "kerberos-advanced-settings": {
       "description-dns-lookup-kdc": "Укажите, следует ли использовать служебные записи DNS для поиска KDC и других серверов для области. Значение по умолчанию — <1>{{default}}</1>.",
@@ -119,7 +119,7 @@
       "label-keytab": "Windows AD: Keytab",
       "label-keytab-file-path": "Путь к keytab-файлу",
       "label-username": "Имя пользователя",
-      "placeholder-username": "name@EXAMPLE.COM",
+      "placeholder-username": "name@email.ignore",
       "required-credential-cache-file-path": "Необходимо указать путь к файлу кэша учетных данных",
       "required-credential-cache-path": "Необходимо указать путь к кэшу учетных данных",
       "required-username": "Необходимо указать имя пользователя"

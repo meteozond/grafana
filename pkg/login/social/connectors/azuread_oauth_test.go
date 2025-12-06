@@ -61,7 +61,7 @@ func TestSocialAzureAD_UserInfo(t *testing.T) {
 		{
 			name: "Email in email claim",
 			claims: &azureClaims{
-				Email:             "me@example.com",
+				Email:             "me@email.ignore",
 				PreferredUsername: "",
 				Roles:             []string{},
 				Name:              "My Name",
@@ -79,8 +79,8 @@ func TestSocialAzureAD_UserInfo(t *testing.T) {
 			want: &social.BasicUserInfo{
 				Id:       "1234",
 				Name:     "My Name",
-				Email:    "me@example.com",
-				Login:    "me@example.com",
+				Email:    "me@email.ignore",
+				Login:    "me@email.ignore",
 				OrgRoles: map[int64]org.RoleType{1: org.RoleViewer},
 				Groups:   []string{},
 			},
@@ -124,7 +124,7 @@ func TestSocialAzureAD_UserInfo(t *testing.T) {
 		{
 			name: "US Government domain",
 			claims: &azureClaims{
-				Email:             "me@example.com",
+				Email:             "me@email.ignore",
 				PreferredUsername: "",
 				Roles:             []string{},
 				Name:              "My Name",
@@ -143,8 +143,8 @@ func TestSocialAzureAD_UserInfo(t *testing.T) {
 			want: &social.BasicUserInfo{
 				Id:       "1234",
 				Name:     "My Name",
-				Email:    "me@example.com",
-				Login:    "me@example.com",
+				Email:    "me@email.ignore",
+				Login:    "me@email.ignore",
 				OrgRoles: map[int64]org.RoleType{1: org.RoleViewer},
 				Groups:   []string{},
 			},
@@ -153,7 +153,7 @@ func TestSocialAzureAD_UserInfo(t *testing.T) {
 			name: "Email in preferred_username claim",
 			claims: &azureClaims{
 				Email:             "",
-				PreferredUsername: "me@example.com",
+				PreferredUsername: "me@email.ignore",
 				Roles:             []string{},
 				Name:              "My Name",
 				ID:                "1234",
@@ -170,8 +170,8 @@ func TestSocialAzureAD_UserInfo(t *testing.T) {
 			want: &social.BasicUserInfo{
 				Id:       "1234",
 				Name:     "My Name",
-				Email:    "me@example.com",
-				Login:    "me@example.com",
+				Email:    "me@email.ignore",
+				Login:    "me@email.ignore",
 				OrgRoles: map[int64]org.RoleType{1: org.RoleViewer},
 				Groups:   []string{},
 			},
@@ -188,7 +188,7 @@ func TestSocialAzureAD_UserInfo(t *testing.T) {
 				},
 			},
 			claims: &azureClaims{
-				Email:             "me@example.com",
+				Email:             "me@email.ignore",
 				PreferredUsername: "",
 				Roles:             []string{"Admin"},
 				Name:              "My Name",
@@ -197,8 +197,8 @@ func TestSocialAzureAD_UserInfo(t *testing.T) {
 			want: &social.BasicUserInfo{
 				Id:       "1234",
 				Name:     "My Name",
-				Email:    "me@example.com",
-				Login:    "me@example.com",
+				Email:    "me@email.ignore",
+				Login:    "me@email.ignore",
 				OrgRoles: map[int64]org.RoleType{1: org.RoleAdmin},
 				Groups:   []string{},
 			},
@@ -215,7 +215,7 @@ func TestSocialAzureAD_UserInfo(t *testing.T) {
 				},
 			},
 			claims: &azureClaims{
-				Email:             "me@example.com",
+				Email:             "me@email.ignore",
 				PreferredUsername: "",
 				Roles:             []string{"admin"},
 				Name:              "My Name",
@@ -224,8 +224,8 @@ func TestSocialAzureAD_UserInfo(t *testing.T) {
 			want: &social.BasicUserInfo{
 				Id:       "1234",
 				Name:     "My Name",
-				Email:    "me@example.com",
-				Login:    "me@example.com",
+				Email:    "me@email.ignore",
+				Login:    "me@email.ignore",
 				OrgRoles: map[int64]org.RoleType{1: org.RoleAdmin},
 				Groups:   []string{},
 			},
@@ -242,7 +242,7 @@ func TestSocialAzureAD_UserInfo(t *testing.T) {
 				},
 			},
 			claims: &azureClaims{
-				Email:             "me@example.com",
+				Email:             "me@email.ignore",
 				PreferredUsername: "",
 				Roles:             []string{"AppAdmin"},
 				Name:              "My Name",
@@ -251,8 +251,8 @@ func TestSocialAzureAD_UserInfo(t *testing.T) {
 			want: &social.BasicUserInfo{
 				Id:       "1234",
 				Name:     "My Name",
-				Email:    "me@example.com",
-				Login:    "me@example.com",
+				Email:    "me@email.ignore",
+				Login:    "me@email.ignore",
 				OrgRoles: map[int64]org.RoleType{1: org.RoleViewer},
 				Groups:   []string{},
 			},
@@ -260,7 +260,7 @@ func TestSocialAzureAD_UserInfo(t *testing.T) {
 		{
 			name: "role from env variable",
 			claims: &azureClaims{
-				Email:             "me@example.com",
+				Email:             "me@email.ignore",
 				PreferredUsername: "",
 				Roles:             []string{},
 				Name:              "My Name",
@@ -278,8 +278,8 @@ func TestSocialAzureAD_UserInfo(t *testing.T) {
 			want: &social.BasicUserInfo{
 				Id:       "1234",
 				Name:     "My Name",
-				Email:    "me@example.com",
-				Login:    "me@example.com",
+				Email:    "me@email.ignore",
+				Login:    "me@email.ignore",
 				OrgRoles: map[int64]org.RoleType{1: org.RoleEditor},
 				Groups:   []string{},
 			},
@@ -287,7 +287,7 @@ func TestSocialAzureAD_UserInfo(t *testing.T) {
 		{
 			name: "Editor role",
 			claims: &azureClaims{
-				Email:             "me@example.com",
+				Email:             "me@email.ignore",
 				PreferredUsername: "",
 				Roles:             []string{"Editor"},
 				Name:              "My Name",
@@ -305,8 +305,8 @@ func TestSocialAzureAD_UserInfo(t *testing.T) {
 			want: &social.BasicUserInfo{
 				Id:       "1234",
 				Name:     "My Name",
-				Email:    "me@example.com",
-				Login:    "me@example.com",
+				Email:    "me@email.ignore",
+				Login:    "me@email.ignore",
 				OrgRoles: map[int64]org.RoleType{1: org.RoleEditor},
 				Groups:   []string{},
 			},
@@ -323,7 +323,7 @@ func TestSocialAzureAD_UserInfo(t *testing.T) {
 				},
 			},
 			claims: &azureClaims{
-				Email:             "me@example.com",
+				Email:             "me@email.ignore",
 				PreferredUsername: "",
 				Roles:             []string{"Admin", "Editor"},
 				Name:              "My Name",
@@ -332,8 +332,8 @@ func TestSocialAzureAD_UserInfo(t *testing.T) {
 			want: &social.BasicUserInfo{
 				Id:       "1234",
 				Name:     "My Name",
-				Email:    "me@example.com",
-				Login:    "me@example.com",
+				Email:    "me@email.ignore",
+				Login:    "me@email.ignore",
 				OrgRoles: map[int64]org.RoleType{1: org.RoleAdmin},
 				Groups:   []string{},
 			},
@@ -352,7 +352,7 @@ func TestSocialAzureAD_UserInfo(t *testing.T) {
 			},
 
 			claims: &azureClaims{
-				Email:             "me@example.com",
+				Email:             "me@email.ignore",
 				PreferredUsername: "",
 				Roles:             []string{"GrafanaAdmin"},
 				Name:              "My Name",
@@ -361,8 +361,8 @@ func TestSocialAzureAD_UserInfo(t *testing.T) {
 			want: &social.BasicUserInfo{
 				Id:             "1234",
 				Name:           "My Name",
-				Email:          "me@example.com",
-				Login:          "me@example.com",
+				Email:          "me@email.ignore",
+				Login:          "me@email.ignore",
 				OrgRoles:       map[int64]org.RoleType{1: org.RoleAdmin},
 				Groups:         []string{},
 				IsGrafanaAdmin: nil,
@@ -381,7 +381,7 @@ func TestSocialAzureAD_UserInfo(t *testing.T) {
 				},
 			},
 			claims: &azureClaims{
-				Email:             "me@example.com",
+				Email:             "me@email.ignore",
 				PreferredUsername: "",
 				Roles:             []string{"Editor"},
 				Name:              "My Name",
@@ -390,8 +390,8 @@ func TestSocialAzureAD_UserInfo(t *testing.T) {
 			want: &social.BasicUserInfo{
 				Id:             "1234",
 				Name:           "My Name",
-				Email:          "me@example.com",
-				Login:          "me@example.com",
+				Email:          "me@email.ignore",
+				Login:          "me@email.ignore",
 				OrgRoles:       map[int64]org.RoleType{1: org.RoleEditor},
 				Groups:         []string{},
 				IsGrafanaAdmin: falseBoolPtr(),
@@ -410,7 +410,7 @@ func TestSocialAzureAD_UserInfo(t *testing.T) {
 				},
 			},
 			claims: &azureClaims{
-				Email:             "me@example.com",
+				Email:             "me@email.ignore",
 				PreferredUsername: "",
 				Roles:             []string{"GrafanaAdmin", "Editor"},
 				Name:              "My Name",
@@ -419,8 +419,8 @@ func TestSocialAzureAD_UserInfo(t *testing.T) {
 			want: &social.BasicUserInfo{
 				Id:             "1234",
 				Name:           "My Name",
-				Email:          "me@example.com",
-				Login:          "me@example.com",
+				Email:          "me@email.ignore",
+				Login:          "me@email.ignore",
 				OrgRoles:       map[int64]org.RoleType{1: org.RoleAdmin},
 				Groups:         []string{},
 				IsGrafanaAdmin: trueBoolPtr(),
@@ -440,7 +440,7 @@ func TestSocialAzureAD_UserInfo(t *testing.T) {
 				},
 			},
 			claims: &azureClaims{
-				Email:             "me@example.com",
+				Email:             "me@email.ignore",
 				PreferredUsername: "",
 				Roles:             []string{},
 				Groups:            []string{"foo", "bar"},
@@ -466,7 +466,7 @@ func TestSocialAzureAD_UserInfo(t *testing.T) {
 				},
 			},
 			claims: &azureClaims{
-				Email:             "me@example.com",
+				Email:             "me@email.ignore",
 				TenantID:          "uuid-5678",
 				PreferredUsername: "",
 				Roles:             []string{},
@@ -492,7 +492,7 @@ func TestSocialAzureAD_UserInfo(t *testing.T) {
 				},
 			},
 			claims: &azureClaims{
-				Email:             "me@example.com",
+				Email:             "me@email.ignore",
 				TenantID:          "uuid-5678",
 				PreferredUsername: "",
 				Roles:             []string{},
@@ -503,8 +503,8 @@ func TestSocialAzureAD_UserInfo(t *testing.T) {
 			want: &social.BasicUserInfo{
 				Id:       "1234",
 				Name:     "My Name",
-				Email:    "me@example.com",
-				Login:    "me@example.com",
+				Email:    "me@email.ignore",
+				Login:    "me@email.ignore",
 				OrgRoles: map[int64]org.RoleType{1: org.RoleViewer},
 				Groups:   []string{"foo", "bar"},
 			},
@@ -524,7 +524,7 @@ func TestSocialAzureAD_UserInfo(t *testing.T) {
 				},
 			},
 			claims: &azureClaims{
-				Email:             "me@example.com",
+				Email:             "me@email.ignore",
 				PreferredUsername: "",
 				Roles:             []string{},
 				Groups:            []string{"foo"},
@@ -534,8 +534,8 @@ func TestSocialAzureAD_UserInfo(t *testing.T) {
 			want: &social.BasicUserInfo{
 				Id:       "1234",
 				Name:     "My Name",
-				Email:    "me@example.com",
-				Login:    "me@example.com",
+				Email:    "me@email.ignore",
+				Login:    "me@email.ignore",
 				OrgRoles: map[int64]org.RoleType{1: org.RoleViewer},
 				Groups:   []string{"foo"},
 			},
@@ -554,7 +554,7 @@ func TestSocialAzureAD_UserInfo(t *testing.T) {
 				},
 			},
 			claims: &azureClaims{
-				Email:             "me@example.com",
+				Email:             "me@email.ignore",
 				PreferredUsername: "",
 				Roles:             []string{},
 				Groups:            []string{""},
@@ -643,7 +643,7 @@ func TestSocialAzureAD_UserInfo(t *testing.T) {
 				},
 			},
 			claims: &azureClaims{
-				Email:             "me@example.com",
+				Email:             "me@email.ignore",
 				PreferredUsername: "",
 				Roles:             []string{"foo"},
 				Groups:            []string{},
@@ -666,7 +666,7 @@ func TestSocialAzureAD_UserInfo(t *testing.T) {
 				},
 			},
 			claims: &azureClaims{
-				Email:             "me@example.com",
+				Email:             "me@email.ignore",
 				PreferredUsername: "",
 				Roles:             []string{},
 				Groups:            []string{},
@@ -693,13 +693,13 @@ func TestSocialAzureAD_UserInfo(t *testing.T) {
 				Groups:            []string{"group1", "group3"},
 				Name:              "My Name",
 				ID:                "1234",
-				Email:             "me@example.com",
+				Email:             "me@email.ignore",
 			},
 			want: &social.BasicUserInfo{
 				Id:       "1234",
 				Name:     "My Name",
-				Email:    "me@example.com",
-				Login:    "me@example.com",
+				Email:    "me@email.ignore",
+				Login:    "me@email.ignore",
 				OrgRoles: map[int64]org.RoleType{4: org.RoleEditor, 5: org.RoleViewer},
 				Groups:   []string{"group1", "group3"},
 			},
@@ -717,7 +717,7 @@ func TestSocialAzureAD_UserInfo(t *testing.T) {
 				},
 			},
 			claims: &azureClaims{
-				Email:             "me@example.com",
+				Email:             "me@email.ignore",
 				PreferredUsername: "",
 				Roles:             []string{},
 				Groups:            []string{"group1"},
@@ -727,8 +727,8 @@ func TestSocialAzureAD_UserInfo(t *testing.T) {
 			want: &social.BasicUserInfo{
 				Id:       "1234",
 				Name:     "My Name",
-				Email:    "me@example.com",
-				Login:    "me@example.com",
+				Email:    "me@email.ignore",
+				Login:    "me@email.ignore",
 				OrgRoles: map[int64]org.RoleType{4: org.RoleEditor},
 				Groups:   []string{"group1"},
 			},
@@ -750,13 +750,13 @@ func TestSocialAzureAD_UserInfo(t *testing.T) {
 				Groups:            []string{"group1", "group3"},
 				Name:              "My Name",
 				ID:                "1234",
-				Email:             "me@example.com",
+				Email:             "me@email.ignore",
 			},
 			want: &social.BasicUserInfo{
 				Id:       "1234",
 				Name:     "My Name",
-				Email:    "me@example.com",
-				Login:    "me@example.com",
+				Email:    "me@email.ignore",
+				Login:    "me@email.ignore",
 				OrgRoles: map[int64]org.RoleType{4: org.RoleEditor, 5: org.RoleViewer},
 				Groups:   []string{"group1", "group3"},
 			},
@@ -937,7 +937,7 @@ func TestSocialAzureAD_SkipOrgRole(t *testing.T) {
 				},
 			},
 			claims: &azureClaims{
-				Email:             "me@example.com",
+				Email:             "me@email.ignore",
 				PreferredUsername: "",
 				Roles:             []string{"GrafanaAdmin", "Editor"},
 				Name:              "My Name",
@@ -946,8 +946,8 @@ func TestSocialAzureAD_SkipOrgRole(t *testing.T) {
 			want: &social.BasicUserInfo{
 				Id:             "1234",
 				Name:           "My Name",
-				Email:          "me@example.com",
-				Login:          "me@example.com",
+				Email:          "me@email.ignore",
+				Login:          "me@email.ignore",
 				OrgRoles:       map[int64]org.RoleType{1: org.RoleAdmin},
 				IsGrafanaAdmin: trueBoolPtr(),
 				Groups:         []string{},
@@ -967,7 +967,7 @@ func TestSocialAzureAD_SkipOrgRole(t *testing.T) {
 				},
 			},
 			claims: &azureClaims{
-				Email:             "me@example.com",
+				Email:             "me@email.ignore",
 				PreferredUsername: "",
 				Roles:             []string{"GrafanaAdmin", "Editor"},
 				Name:              "My Name",
@@ -976,8 +976,8 @@ func TestSocialAzureAD_SkipOrgRole(t *testing.T) {
 			want: &social.BasicUserInfo{
 				Id:     "1234",
 				Name:   "My Name",
-				Email:  "me@example.com",
-				Login:  "me@example.com",
+				Email:  "me@email.ignore",
+				Login:  "me@email.ignore",
 				Groups: []string{},
 			},
 		},

@@ -100,7 +100,7 @@
       "title-user-permission": "Felhasználói engedély"
     },
     "kerberos": {
-      "username-message": "Használja a következő formátumot: <1>felhasznalo@EXAMPLE.COM</1>. A tartomány a felhasználónévből származik."
+      "username-message": "Használja a következő formátumot: <1>felhasznalo@email.ignore</1>. A tartomány a felhasználónévből származik."
     },
     "kerberos-advanced-settings": {
       "description-dns-lookup-kdc": "Jelölje meg, hogy a DNS „SRV” rekordjait kell-e használni a KDC-k és más kiszolgálók keresésére egy tartományban. Az alapértelmezett érték <1>{{default}}</1>.",
@@ -119,7 +119,7 @@
       "label-keytab": "Windows AD: keytab",
       "label-keytab-file-path": "Keytab-fájl elérési útvonala",
       "label-username": "Felhasználónév",
-      "placeholder-username": "nev@EXAMPLE.COM",
+      "placeholder-username": "nev@email.ignore",
       "required-credential-cache-file-path": "A hitelesítőadat-gyorsítótárfájl elérési útvonalának megadása kötelező",
       "required-credential-cache-path": "A hitelesítőadat-gyorsítótár elérési útvonalának megadása kötelező",
       "required-username": "A felhasználónév megadása kötelező"

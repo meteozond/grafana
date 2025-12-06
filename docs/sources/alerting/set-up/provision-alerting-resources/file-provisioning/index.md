@@ -287,7 +287,7 @@ settings:
 type: email
 settings:
   # <string, required>
-  addresses: me@example.com;you@example.com
+  addresses: me@email.ignore;you@email.ignore
   # <bool>
   singleEmail: false
   # <string>

@@ -100,7 +100,7 @@
       "title-user-permission": "Izin Pengguna"
     },
     "kerberos": {
-      "username-message": "Gunakan format <1>user@EXAMPLE.COM</1>. Realm berasal dari nama pengguna."
+      "username-message": "Gunakan format <1>user@email.ignore</1>. Realm berasal dari nama pengguna."
     },
     "kerberos-advanced-settings": {
       "description-dns-lookup-kdc": "Tunjukkan apakah catatan DNS 'SRV' harus digunakan untuk menemukan KDC dan server lain untuk suatu realm. Defaultnya adalah <1>{{default}}</1>.",
@@ -119,7 +119,7 @@
       "label-keytab": "Windows AD: Keytab",
       "label-keytab-file-path": "Jalur file Keytab",
       "label-username": "Nama pengguna",
-      "placeholder-username": "name@EXAMPLE.COM",
+      "placeholder-username": "name@email.ignore",
       "required-credential-cache-file-path": "Jalur file cache kredensial diperlukan",
       "required-credential-cache-path": "Jalur cache kredensial diperlukan",
       "required-username": "Nama Pengguna wajib diisi"

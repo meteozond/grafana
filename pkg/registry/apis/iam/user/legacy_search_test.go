@@ -58,8 +58,8 @@ func TestUserLegacySearchClient_Search(t *testing.T) {
 		{
 			name:          "search by email",
 			fieldKey:      "fields.email",
-			fieldValues:   []string{"test@example.com"},
-			expectedQuery: "test@example.com",
+			fieldValues:   []string{"test@email.ignore"},
+			expectedQuery: "test@email.ignore",
 		},
 	}
 
@@ -81,7 +81,7 @@ func TestUserLegacySearchClient_Search(t *testing.T) {
 			}
 
 			mockUsers := []*user.UserSearchHitDTO{
-				{ID: 1, UID: "uid1", Name: "Test User 1", Email: "test1@example.com", Login: "testlogin1"},
+				{ID: 1, UID: "uid1", Name: "Test User 1", Email: "test1@email.ignore", Login: "testlogin1"},
 			}
 
 			mockUserService.On("Search", mock.Anything, mock.MatchedBy(func(q *user.SearchUsersQuery) bool {

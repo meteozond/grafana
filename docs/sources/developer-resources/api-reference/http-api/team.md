@@ -303,7 +303,7 @@ Content-Type: application/json
     "orgId": 1,
     "teamId": 1,
     "userId": 3,
-    "email": "user1@email.com",
+    "email": "user1@email.ignore",
     "login": "user1",
     "avatarUrl": "\/avatar\/1b3c32f6386b0185c40d359cdc733a79"
   },
@@ -311,7 +311,7 @@ Content-Type: application/json
     "orgId": 1,
     "teamId": 1,
     "userId": 2,
-    "email": "user2@email.com",
+    "email": "user2@email.ignore",
     "login": "user2",
     "avatarUrl": "\/avatar\/cad3c68da76e45d10269e8ef02f8e73e"
   }
@@ -427,8 +427,8 @@ Content-Type: application/json
 Authorization: Bearer glsa_iNValIdinValiDinvalidinvalidinva_5b582697
 
 {
-  "members": ["user1@email.com", "user2@email.com"]
-  "admins": ["user3@email.com"]
+  "members": ["user1@email.ignore", "user2@email.ignore"]
+  "admins": ["user3@email.ignore"]
 }
 ```
 

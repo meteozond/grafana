@@ -45,59 +45,59 @@ func TestUserInfoSearchesForEmailAndOrgRoles(t *testing.T) {
 		{
 			Name: "Given a valid id_token, a valid role path, no API response, use id_token",
 			OAuth2Extra: map[string]any{
-				// { "role": "Admin", "email": "john.doe@example.com" }
+				// { "role": "Admin", "email": "john.doe@email.ignore" }
 				"id_token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJyb2xlIjoiQWRtaW4iLCJlbWFpbCI6ImpvaG4uZG9lQGV4YW1wbGUuY29tIn0.9PtHcCaXxZa2HDlASyKIaFGfOKlw2ILQo32xlvhvhRg",
 			},
 			RoleAttributePath: "role",
-			ExpectedEmail:     "john.doe@example.com",
+			ExpectedEmail:     "john.doe@email.ignore",
 			ExpectedOrgRoles:  map[int64]org.RoleType{2: org.RoleAdmin},
 		},
 		{
 			Name: "Given a valid id_token, no role path, no API response, use id_token",
 			OAuth2Extra: map[string]any{
-				// { "email": "john.doe@example.com" }
+				// { "email": "john.doe@email.ignore" }
 				"id_token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6ImpvaG4uZG9lQGV4YW1wbGUuY29tIn0.k5GwPcZvGe2BE_jgwN0ntz0nz4KlYhEd0hRRLApkTJ4",
 			},
 			RoleAttributePath: "",
-			ExpectedEmail:     "john.doe@example.com",
+			ExpectedEmail:     "john.doe@email.ignore",
 			ExpectedOrgRoles:  map[int64]org.RoleType{2: org.RoleViewer},
 		},
 		{
 			Name: "Given a valid id_token, an invalid role path, no API response, use id_token",
 			OAuth2Extra: map[string]any{
-				// { "role": "Admin", "email": "john.doe@example.com" }
+				// { "role": "Admin", "email": "john.doe@email.ignore" }
 				"id_token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJyb2xlIjoiQWRtaW4iLCJlbWFpbCI6ImpvaG4uZG9lQGV4YW1wbGUuY29tIn0.9PtHcCaXxZa2HDlASyKIaFGfOKlw2ILQo32xlvhvhRg",
 			},
 			RoleAttributePath: "invalid_path",
-			ExpectedEmail:     "john.doe@example.com",
+			ExpectedEmail:     "john.doe@email.ignore",
 			ExpectedOrgRoles:  map[int64]org.RoleType{2: org.RoleViewer},
 		},
 		{
 			Name: "Given no id_token, a valid role path, a valid API response, use API response",
 			ResponseBody: map[string]any{
 				"role":  "Admin",
-				"email": "john.doe@example.com",
+				"email": "john.doe@email.ignore",
 			},
 			RoleAttributePath: "role",
-			ExpectedEmail:     "john.doe@example.com",
+			ExpectedEmail:     "john.doe@email.ignore",
 			ExpectedOrgRoles:  map[int64]org.RoleType{2: org.RoleAdmin},
 		},
 		{
 			Name: "Given no id_token, no role path, a valid API response, use API response",
 			ResponseBody: map[string]any{
-				"email": "john.doe@example.com",
+				"email": "john.doe@email.ignore",
 			},
 			RoleAttributePath: "",
-			ExpectedEmail:     "john.doe@example.com",
+			ExpectedEmail:     "john.doe@email.ignore",
 			ExpectedOrgRoles:  map[int64]org.RoleType{2: org.RoleViewer},
 		},
 		{
 			Name: "Given no id_token, a role path, a valid API response without a role, use API response",
 			ResponseBody: map[string]any{
-				"email": "john.doe@example.com",
+				"email": "john.doe@email.ignore",
 			},
 			RoleAttributePath: "role",
-			ExpectedEmail:     "john.doe@example.com",
+			ExpectedEmail:     "john.doe@email.ignore",
 			ExpectedOrgRoles:  map[int64]org.RoleType{2: org.RoleViewer},
 		},
 		{
@@ -109,30 +109,30 @@ func TestUserInfoSearchesForEmailAndOrgRoles(t *testing.T) {
 		{
 			Name: "Given a valid id_token, a valid role path, a valid API response, prefer id_token",
 			OAuth2Extra: map[string]any{
-				// { "role": "Admin", "email": "john.doe@example.com" }
+				// { "role": "Admin", "email": "john.doe@email.ignore" }
 				"id_token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJyb2xlIjoiQWRtaW4iLCJlbWFpbCI6ImpvaG4uZG9lQGV4YW1wbGUuY29tIn0.9PtHcCaXxZa2HDlASyKIaFGfOKlw2ILQo32xlvhvhRg",
 			},
 			ResponseBody: map[string]any{
 				"role":  "FromResponse",
-				"email": "from_response@example.com",
+				"email": "from_response@email.ignore",
 			},
 			RoleAttributePath: "role",
-			ExpectedEmail:     "john.doe@example.com",
+			ExpectedEmail:     "john.doe@email.ignore",
 			ExpectedOrgRoles:  map[int64]org.RoleType{2: org.RoleAdmin},
 		},
 		{
 			Name:                    "Given a valid id_token and AssignGrafanaAdmin is unchecked, don't grant Server Admin",
 			AllowAssignGrafanaAdmin: false,
 			OAuth2Extra: map[string]any{
-				// { "role": "GrafanaAdmin", "email": "john.doe@example.com" }
+				// { "role": "GrafanaAdmin", "email": "john.doe@email.ignore" }
 				"id_token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJyb2xlIjoiR3JhZmFuYUFkbWluIiwiZW1haWwiOiJqb2huLmRvZUBleGFtcGxlLmNvbSJ9.cQqMJpVjwdtJ8qEZLOo9RKNbAFfpkQcpnRG0nopmWEI",
 			},
 			ResponseBody: map[string]any{
 				"role":  "FromResponse",
-				"email": "from_response@example.com",
+				"email": "from_response@email.ignore",
 			},
 			RoleAttributePath:    "role",
-			ExpectedEmail:        "john.doe@example.com",
+			ExpectedEmail:        "john.doe@email.ignore",
 			ExpectedGrafanaAdmin: nil,
 			ExpectedOrgRoles:     map[int64]org.RoleType{2: org.RoleAdmin},
 		},
@@ -140,30 +140,30 @@ func TestUserInfoSearchesForEmailAndOrgRoles(t *testing.T) {
 			Name:                    "Given a valid id_token and AssignGrafanaAdmin is checked, grant Server Admin",
 			AllowAssignGrafanaAdmin: true,
 			OAuth2Extra: map[string]any{
-				// { "role": "GrafanaAdmin", "email": "john.doe@example.com" }
+				// { "role": "GrafanaAdmin", "email": "john.doe@email.ignore" }
 				"id_token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJyb2xlIjoiR3JhZmFuYUFkbWluIiwiZW1haWwiOiJqb2huLmRvZUBleGFtcGxlLmNvbSJ9.cQqMJpVjwdtJ8qEZLOo9RKNbAFfpkQcpnRG0nopmWEI",
 			},
 			ResponseBody: map[string]any{
 				"role":  "FromResponse",
-				"email": "from_response@example.com",
+				"email": "from_response@email.ignore",
 			},
 			RoleAttributePath:    "role",
-			ExpectedEmail:        "john.doe@example.com",
+			ExpectedEmail:        "john.doe@email.ignore",
 			ExpectedGrafanaAdmin: trueBoolPtr(),
 			ExpectedOrgRoles:     map[int64]org.RoleType{2: org.RoleAdmin},
 		},
 		{
 			Name: "Given a valid id_token, an invalid role path, a valid API response, prefer id_token",
 			OAuth2Extra: map[string]any{
-				// { "role": "Admin", "email": "john.doe@example.com" }
+				// { "role": "Admin", "email": "john.doe@email.ignore" }
 				"id_token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJyb2xlIjoiQWRtaW4iLCJlbWFpbCI6ImpvaG4uZG9lQGV4YW1wbGUuY29tIn0.9PtHcCaXxZa2HDlASyKIaFGfOKlw2ILQo32xlvhvhRg",
 			},
 			ResponseBody: map[string]any{
 				"role":  "FromResponse",
-				"email": "from_response@example.com",
+				"email": "from_response@email.ignore",
 			},
 			RoleAttributePath: "invalid_path",
-			ExpectedEmail:     "john.doe@example.com",
+			ExpectedEmail:     "john.doe@email.ignore",
 			ExpectedOrgRoles:  map[int64]org.RoleType{2: org.RoleViewer},
 		},
 		{
@@ -173,41 +173,41 @@ func TestUserInfoSearchesForEmailAndOrgRoles(t *testing.T) {
 				"id_token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJyb2xlIjoiQWRtaW4ifQ.k5GwPcZvGe2BE_jgwN0ntz0nz4KlYhEd0hRRLApkTJ4",
 			},
 			ResponseBody: map[string]any{
-				"email": "from_response@example.com",
+				"email": "from_response@email.ignore",
 			},
 			RoleAttributePath: "role",
-			ExpectedEmail:     "from_response@example.com",
+			ExpectedEmail:     "from_response@email.ignore",
 			ExpectedOrgRoles:  map[int64]org.RoleType{2: org.RoleAdmin},
 		},
 		{
 			Name: "Given a valid id_token with no role, a valid role path, a valid API response with no email, merge",
 			OAuth2Extra: map[string]any{
-				// { "email": "john.doe@example.com" }
+				// { "email": "john.doe@email.ignore" }
 				"id_token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6ImpvaG4uZG9lQGV4YW1wbGUuY29tIn0.k5GwPcZvGe2BE_jgwN0ntz0nz4KlYhEd0hRRLApkTJ4",
 			},
 			ResponseBody: map[string]any{
 				"role": "FromResponse",
 			},
 			RoleAttributePath: "role",
-			ExpectedEmail:     "john.doe@example.com",
+			ExpectedEmail:     "john.doe@email.ignore",
 			ExpectedError:     nil,
 			ExpectedOrgRoles:  map[int64]org.RoleType{2: org.RoleViewer},
 		},
 		{
 			Name: "Given a valid id_token, a valid advanced JMESPath role path, derive the role",
 			OAuth2Extra: map[string]any{
-				// { "email": "john.doe@example.com",
+				// { "email": "john.doe@email.ignore",
 				//   "info": { "roles": [ "dev", "engineering" ] }}
 				"id_token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6ImpvaG4uZG9lQGV4YW1wbGUuY29tIiwiaW5mbyI6eyJyb2xlcyI6WyJkZXYiLCJlbmdpbmVlcmluZyJdfX0.RmmQfv25eXb4p3wMrJsvXfGQ6EXhGtwRXo6SlCFHRNg",
 			},
 			RoleAttributePath: "contains(info.roles[*], 'dev') && 'Editor'",
-			ExpectedEmail:     "john.doe@example.com",
+			ExpectedEmail:     "john.doe@email.ignore",
 			ExpectedOrgRoles:  map[int64]org.RoleType{2: org.RoleEditor},
 		},
 		{
 			Name: "Given a valid id_token without role info, a valid advanced JMESPath role path, a valid API response, derive the correct org roles using the userinfo API response (JMESPath warning on id_token)",
 			OAuth2Extra: map[string]any{
-				// { "email": "john.doe@example.com" }
+				// { "email": "john.doe@email.ignore" }
 				"id_token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6ImpvaG4uZG9lQGV4YW1wbGUuY29tIn0.k5GwPcZvGe2BE_jgwN0ntz0nz4KlYhEd0hRRLApkTJ4",
 			},
 			ResponseBody: map[string]any{
@@ -216,13 +216,13 @@ func TestUserInfoSearchesForEmailAndOrgRoles(t *testing.T) {
 				},
 			},
 			RoleAttributePath: "contains(info.roles[*], 'SRE') && 'Admin'",
-			ExpectedEmail:     "john.doe@example.com",
+			ExpectedEmail:     "john.doe@email.ignore",
 			ExpectedOrgRoles:  map[int64]org.RoleType{2: org.RoleAdmin},
 		},
 		{
 			Name: "Given a valid id_token without role info, a valid advanced JMESPath role path, a valid API response, derive the correct org roles using the userinfo API response (JMESPath warning on id_token)",
 			OAuth2Extra: map[string]any{
-				// { "email": "john.doe@example.com" }
+				// { "email": "john.doe@email.ignore" }
 				"id_token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6ImpvaG4uZG9lQGV4YW1wbGUuY29tIn0.k5GwPcZvGe2BE_jgwN0ntz0nz4KlYhEd0hRRLApkTJ4",
 			},
 			ResponseBody: map[string]any{
@@ -231,13 +231,13 @@ func TestUserInfoSearchesForEmailAndOrgRoles(t *testing.T) {
 				},
 			},
 			RoleAttributePath: "contains(info.roles[*], 'SRE') && 'Admin'",
-			ExpectedEmail:     "john.doe@example.com",
+			ExpectedEmail:     "john.doe@email.ignore",
 			ExpectedOrgRoles:  map[int64]org.RoleType{2: org.RoleAdmin},
 		},
 		{
 			Name: "Given a valid id_token, a valid advanced JMESPath role path, a valid API response, prefer ID token",
 			OAuth2Extra: map[string]any{
-				// { "email": "john.doe@example.com",
+				// { "email": "john.doe@email.ignore",
 				//   "info": { "roles": [ "dev", "engineering" ] }}
 				"id_token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6ImpvaG4uZG9lQGV4YW1wbGUuY29tIiwiaW5mbyI6eyJyb2xlcyI6WyJkZXYiLCJlbmdpbmVlcmluZyJdfX0.RmmQfv25eXb4p3wMrJsvXfGQ6EXhGtwRXo6SlCFHRNg",
 			},
@@ -247,14 +247,14 @@ func TestUserInfoSearchesForEmailAndOrgRoles(t *testing.T) {
 				},
 			},
 			RoleAttributePath: "contains(info.roles[*], 'SRE') && 'Admin' || contains(info.roles[*], 'dev') && 'Editor' || 'Viewer'",
-			ExpectedEmail:     "john.doe@example.com",
+			ExpectedEmail:     "john.doe@email.ignore",
 			ExpectedOrgRoles:  map[int64]org.RoleType{2: org.RoleEditor},
 		},
 		{
 			Name:            "Given skip org role sync set to true, with a valid id_token, a valid advanced JMESPath role path, a valid API response, no org role should be set",
 			SkipOrgRoleSync: true,
 			OAuth2Extra: map[string]any{
-				// { "email": "john.doe@example.com",
+				// { "email": "john.doe@email.ignore",
 				//   "info": { "roles": [ "dev", "engineering" ] }}
 				"id_token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6ImpvaG4uZG9lQGV4YW1wbGUuY29tIiwiaW5mbyI6eyJyb2xlcyI6WyJkZXYiLCJlbmdpbmVlcmluZyJdfX0.RmmQfv25eXb4p3wMrJsvXfGQ6EXhGtwRXo6SlCFHRNg",
 			},
@@ -264,13 +264,13 @@ func TestUserInfoSearchesForEmailAndOrgRoles(t *testing.T) {
 				},
 			},
 			RoleAttributePath: "contains(info.roles[*], 'SRE') && 'Admin' || contains(info.roles[*], 'dev') && 'Editor' || 'Viewer'",
-			ExpectedEmail:     "john.doe@example.com",
+			ExpectedEmail:     "john.doe@email.ignore",
 			ExpectedOrgRoles:  nil,
 		},
 		{
 			Name: "Given a valid id_token without role info, a valid advanced JMESPath role path, a valid org attribute path, a valid org mapping, a valid API response, derive the correct org roles using the userinfo API response (JMESPath warning on id_token)",
 			OAuth2Extra: map[string]any{
-				// { "email": "john.doe@example.com" }
+				// { "email": "john.doe@email.ignore" }
 				"id_token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6ImpvaG4uZG9lQGV4YW1wbGUuY29tIn0.k5GwPcZvGe2BE_jgwN0ntz0nz4KlYhEd0hRRLApkTJ4",
 			},
 			ResponseBody: map[string]any{
@@ -279,7 +279,7 @@ func TestUserInfoSearchesForEmailAndOrgRoles(t *testing.T) {
 				},
 			},
 			RoleAttributePath: "contains(info.roles[*], 'SRE') && 'Admin'",
-			ExpectedEmail:     "john.doe@example.com",
+			ExpectedEmail:     "john.doe@email.ignore",
 			OrgAttributePath:  "info.roles",
 			OrgMapping:        []string{"SRE:2:Viewer", "engineering:3:Editor"},
 			ExpectedOrgRoles:  map[int64]org.RoleType{2: org.RoleAdmin, 3: org.RoleAdmin},
@@ -290,13 +290,13 @@ func TestUserInfoSearchesForEmailAndOrgRoles(t *testing.T) {
 			AllowAssignGrafanaAdmin: false,
 			ResponseBody:            map[string]any{"info": map[string]any{"roles": []string{"engineering", "SRE"}}},
 			OAuth2Extra: map[string]any{
-				// { "email": "john.doe@example.com",
+				// { "email": "john.doe@email.ignore",
 				//   "info": { "roles": [ "dev", "engineering" ] }}
 				"id_token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6ImpvaG4uZG9lQGV4YW1wbGUuY29tIiwiaW5mbyI6eyJyb2xlcyI6WyJkZXYiLCJlbmdpbmVlcmluZyJdfX0.RmmQfv25eXb4p3wMrJsvXfGQ6EXhGtwRXo6SlCFHRNg"},
 			RoleAttributePath: "'Viewer'",
 			OrgAttributePath:  "info.roles",
 			OrgMapping:        []string{"dev:org_dev:Viewer", "engineering:org_engineering:Editor"},
-			ExpectedEmail:     "john.doe@example.com",
+			ExpectedEmail:     "john.doe@email.ignore",
 			ExpectedOrgRoles:  map[int64]org.RoleType{4: org.RoleViewer, 5: org.RoleEditor},
 		},
 		{
@@ -305,14 +305,14 @@ func TestUserInfoSearchesForEmailAndOrgRoles(t *testing.T) {
 			AllowAssignGrafanaAdmin: false,
 			ResponseBody:            map[string]any{"info": map[string]any{"roles": []string{"engineering", "SRE"}}},
 			OAuth2Extra: map[string]any{
-				// { "email": "john.doe@example.com",
+				// { "email": "john.doe@email.ignore",
 				//   "info": { "roles": [ "dev", "engineering" ] }}
 				"id_token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6ImpvaG4uZG9lQGV4YW1wbGUuY29tIiwiaW5mbyI6eyJyb2xlcyI6WyJkZXYiLCJlbmdpbmVlcmluZyJdfX0.RmmQfv25eXb4p3wMrJsvXfGQ6EXhGtwRXo6SlCFHRNg"},
 			RoleAttributePath:   "'Invalid'",
 			RoleAttributeStrict: true,
 			OrgAttributePath:    "info.roles",
 			OrgMapping:          []string{"dev:org_dev:Viewer", "engineering:org_engineering:Editor"},
-			ExpectedEmail:       "john.doe@example.com",
+			ExpectedEmail:       "john.doe@email.ignore",
 			ExpectedOrgRoles:    map[int64]org.RoleType{4: org.RoleViewer, 5: org.RoleEditor},
 		},
 		{
@@ -321,14 +321,14 @@ func TestUserInfoSearchesForEmailAndOrgRoles(t *testing.T) {
 			AllowAssignGrafanaAdmin: false,
 			ResponseBody:            map[string]any{"info": map[string]any{"roles": []string{"engineering", "SRE"}}},
 			OAuth2Extra: map[string]any{
-				// { "email": "john.doe@example.com",
+				// { "email": "john.doe@email.ignore",
 				//   "info": { "roles": [ "dev", "engineering" ] }}
 				"id_token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6ImpvaG4uZG9lQGV4YW1wbGUuY29tIiwiaW5mbyI6eyJyb2xlcyI6WyJkZXYiLCJlbmdpbmVlcmluZyJdfX0.RmmQfv25eXb4p3wMrJsvXfGQ6EXhGtwRXo6SlCFHRNg"},
 			RoleAttributePath:   "'Editor'",
 			RoleAttributeStrict: true,
 			OrgAttributePath:    "info.roles",
 			OrgMapping:          []string{"notmatching:org_dev:Viewer", "notmatching:org_engineering:Editor"},
-			ExpectedEmail:       "john.doe@example.com",
+			ExpectedEmail:       "john.doe@email.ignore",
 			ExpectedOrgRoles:    map[int64]org.RoleType{2: org.RoleEditor},
 		},
 		{
@@ -337,14 +337,14 @@ func TestUserInfoSearchesForEmailAndOrgRoles(t *testing.T) {
 			AllowAssignGrafanaAdmin: false,
 			ResponseBody:            map[string]any{"info": map[string]any{"roles": []string{"engineering", "SRE"}}},
 			OAuth2Extra: map[string]any{
-				// { "email": "john.doe@example.com",
+				// { "email": "john.doe@email.ignore",
 				//   "info": { "roles": [ "dev", "engineering" ] }}
 				"id_token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6ImpvaG4uZG9lQGV4YW1wbGUuY29tIiwiaW5mbyI6eyJyb2xlcyI6WyJkZXYiLCJlbmdpbmVlcmluZyJdfX0.RmmQfv25eXb4p3wMrJsvXfGQ6EXhGtwRXo6SlCFHRNg"},
 			RoleAttributePath:   "",
 			RoleAttributeStrict: true,
 			OrgAttributePath:    "info.roles",
 			OrgMapping:          []string{"dev:org_dev:Viewer", "engineering:org_engineering:Editor"},
-			ExpectedEmail:       "john.doe@example.com",
+			ExpectedEmail:       "john.doe@email.ignore",
 			ExpectedOrgRoles:    map[int64]org.RoleType{4: org.RoleViewer, 5: org.RoleEditor},
 		},
 		{
@@ -353,7 +353,7 @@ func TestUserInfoSearchesForEmailAndOrgRoles(t *testing.T) {
 			AllowAssignGrafanaAdmin: false,
 			ResponseBody:            map[string]any{"info": map[string]any{"roles": []string{"engineering", "SRE"}}},
 			OAuth2Extra: map[string]any{
-				// { "email": "john.doe@example.com",
+				// { "email": "john.doe@email.ignore",
 				//   "info": { "roles": [ "dev", "engineering" ] }}
 				"id_token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6ImpvaG4uZG9lQGV4YW1wbGUuY29tIiwiaW5mbyI6eyJyb2xlcyI6WyJkZXYiLCJlbmdpbmVlcmluZyJdfX0.RmmQfv25eXb4p3wMrJsvXfGQ6EXhGtwRXo6SlCFHRNg"},
 			Setup: func(orgSvc *orgtest.FakeOrgService) {
@@ -363,7 +363,7 @@ func TestUserInfoSearchesForEmailAndOrgRoles(t *testing.T) {
 			RoleAttributeStrict: false,
 			OrgAttributePath:    "info.roles",
 			OrgMapping:          []string{"dev:*:Viewer"},
-			ExpectedEmail:       "john.doe@example.com",
+			ExpectedEmail:       "john.doe@email.ignore",
 			ExpectedOrgRoles:    nil,
 		},
 		{
@@ -372,14 +372,14 @@ func TestUserInfoSearchesForEmailAndOrgRoles(t *testing.T) {
 			AllowAssignGrafanaAdmin: false,
 			ResponseBody:            map[string]any{"info": map[string]any{"roles": []string{"engineering", "SRE"}}},
 			OAuth2Extra: map[string]any{
-				// { "email": "john.doe@example.com",
+				// { "email": "john.doe@email.ignore",
 				//   "info": { "roles": [ "dev", "engineering" ] }}
 				"id_token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6ImpvaG4uZG9lQGV4YW1wbGUuY29tIiwiaW5mbyI6eyJyb2xlcyI6WyJkZXYiLCJlbmdpbmVlcmluZyJdfX0.RmmQfv25eXb4p3wMrJsvXfGQ6EXhGtwRXo6SlCFHRNg"},
 			RoleAttributePath:   "",
 			RoleAttributeStrict: true,
 			OrgAttributePath:    "info.invalid",
 			OrgMapping:          []string{},
-			ExpectedEmail:       "john.doe@example.com",
+			ExpectedEmail:       "john.doe@email.ignore",
 			ExpectedError:       errRoleAttributeStrictViolation,
 		},
 		{
@@ -388,14 +388,14 @@ func TestUserInfoSearchesForEmailAndOrgRoles(t *testing.T) {
 			AllowAssignGrafanaAdmin: false,
 			ResponseBody:            map[string]any{"info": map[string]any{"roles": []string{"engineering", "SRE"}}},
 			OAuth2Extra: map[string]any{
-				// { "email": "john.doe@example.com",
+				// { "email": "john.doe@email.ignore",
 				//   "info": { "roles": [ "dev", "engineering" ] }}
 				"id_token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6ImpvaG4uZG9lQGV4YW1wbGUuY29tIiwiaW5mbyI6eyJyb2xlcyI6WyJkZXYiLCJlbmdpbmVlcmluZyJdfX0.RmmQfv25eXb4p3wMrJsvXfGQ6EXhGtwRXo6SlCFHRNg"},
 			RoleAttributePath:   "'Invalid'",
 			RoleAttributeStrict: true,
 			OrgAttributePath:    "info.invalid",
 			OrgMapping:          []string{},
-			ExpectedEmail:       "john.doe@example.com",
+			ExpectedEmail:       "john.doe@email.ignore",
 			ExpectedError:       errRoleAttributeStrictViolation,
 		},
 		{
@@ -404,41 +404,41 @@ func TestUserInfoSearchesForEmailAndOrgRoles(t *testing.T) {
 			AllowAssignGrafanaAdmin: false,
 			ResponseBody:            map[string]any{"info": map[string]any{"roles": []string{"engineering", "SRE"}}},
 			OAuth2Extra: map[string]any{
-				// { "email": "john.doe@example.com",
+				// { "email": "john.doe@email.ignore",
 				//   "info": { "roles": [ "dev", "engineering" ] }}
 				"id_token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6ImpvaG4uZG9lQGV4YW1wbGUuY29tIiwiaW5mbyI6eyJyb2xlcyI6WyJkZXYiLCJlbmdpbmVlcmluZyJdfX0.RmmQfv25eXb4p3wMrJsvXfGQ6EXhGtwRXo6SlCFHRNg"},
 			RoleAttributePath:   "",
 			RoleAttributeStrict: true,
 			OrgAttributePath:    "info.invalid",
 			OrgMapping:          []string{"dev:org_dev:Viewer", "engineering:org_engineering:Editor"},
-			ExpectedEmail:       "john.doe@example.com",
+			ExpectedEmail:       "john.doe@email.ignore",
 			ExpectedError:       errRoleAttributeStrictViolation,
 		},
 		{
 			Name:         "Should get orgs from API when not in token",
 			ResponseBody: map[string]any{"anotherInfo": map[string]any{"roles": []string{"fromApiOne", "fromApiTwo"}}},
 			OAuth2Extra: map[string]any{
-				// { "email": "john.doe@example.com",
+				// { "email": "john.doe@email.ignore",
 				//   "info": { "roles": [ "dev", "engineering" ] }}
 				"id_token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6ImpvaG4uZG9lQGV4YW1wbGUuY29tIiwiaW5mbyI6eyJyb2xlcyI6WyJkZXYiLCJlbmdpbmVlcmluZyJdfX0.RmmQfv25eXb4p3wMrJsvXfGQ6EXhGtwRXo6SlCFHRNg"},
 			RoleAttributePath:   "",
 			RoleAttributeStrict: true,
 			OrgAttributePath:    "anotherInfo.roles",
 			OrgMapping:          []string{"fromApiOne:org_dev:Viewer", "fromApiTwo:org_engineering:Editor"},
-			ExpectedEmail:       "john.doe@example.com",
+			ExpectedEmail:       "john.doe@email.ignore",
 			ExpectedOrgRoles:    map[int64]org.RoleType{4: org.RoleViewer, 5: org.RoleEditor},
 		},
 		{
 			Name:         "Give AutoAssignOrgRole in AutoAssignOrgId when OrgMapping returns no OrgRoles",
 			ResponseBody: map[string]any{},
 			OAuth2Extra: map[string]any{
-				// { "email": "john.doe@example.com",
+				// { "email": "john.doe@email.ignore",
 				//   "info": { "roles": [ "dev", "engineering" ] }}
 				"id_token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6ImpvaG4uZG9lQGV4YW1wbGUuY29tIiwiaW5mbyI6eyJyb2xlcyI6WyJkZXYiLCJlbmdpbmVlcmluZyJdfX0.RmmQfv25eXb4p3wMrJsvXfGQ6EXhGtwRXo6SlCFHRNg"},
 			RoleAttributePath: "",
 			OrgAttributePath:  "info.roles",
 			OrgMapping:        []string{"foo:org_dev:Viewer", "bar:org_engineering:Editor"},
-			ExpectedEmail:     "john.doe@example.com",
+			ExpectedEmail:     "john.doe@email.ignore",
 			ExpectedOrgRoles:  map[int64]org.RoleType{2: org.RoleViewer},
 		},
 		// Access Token Test Cases
@@ -446,44 +446,44 @@ func TestUserInfoSearchesForEmailAndOrgRoles(t *testing.T) {
 			Name:              "Given a valid access token with role, no ID token, no API response, use access token",
 			ResponseBody:      map[string]any{},
 			OAuth2Extra:       map[string]any{},
-			AccessToken:       "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJyb2xlIjoiRWRpdG9yIiwiZW1haWwiOiJhY2Nlc3MudG9rZW5AZXhhbXBsZS5jb20ifQ.oVEMSJVqBwrGXOcwGgXL_8J-CZhgFVPjXXSqzPJQ5JU", // { "role": "Editor", "email": "access.token@example.com" }
+			AccessToken:       "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJyb2xlIjoiRWRpdG9yIiwiZW1haWwiOiJhY2Nlc3MudG9rZW5AZXhhbXBsZS5jb20ifQ.oVEMSJVqBwrGXOcwGgXL_8J-CZhgFVPjXXSqzPJQ5JU", // { "role": "Editor", "email": "access.token@email.ignore" }
 			RoleAttributePath: "role",
-			ExpectedEmail:     "access.token@example.com",
+			ExpectedEmail:     "access.token@email.ignore",
 			ExpectedOrgRoles:  map[int64]org.RoleType{2: org.RoleEditor},
 		},
 		{
 			Name:              "Given a valid access token with org roles, no ID token, no API response, use access token",
 			ResponseBody:      map[string]any{},
 			OAuth2Extra:       map[string]any{},
-			AccessToken:       "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJyb2xlIjoiVmlld2VyIiwiZW1haWwiOiJhY2Nlc3MudG9rZW5AZXhhbXBsZS5jb20iLCJpbmZvIjp7InJvbGVzIjpbImFjY2Vzcy1kZXYiLCJhY2Nlc3Mtb3BzIl19fQ.g8-mNJQDL9CJWgRTFdKBRRKbsHZfFhJrzPYQGXfxGIE", // { "role": "Viewer", "email": "access.token@example.com", "info": { "roles": [ "access-dev", "access-ops" ] }}
+			AccessToken:       "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJyb2xlIjoiVmlld2VyIiwiZW1haWwiOiJhY2Nlc3MudG9rZW5AZXhhbXBsZS5jb20iLCJpbmZvIjp7InJvbGVzIjpbImFjY2Vzcy1kZXYiLCJhY2Nlc3Mtb3BzIl19fQ.g8-mNJQDL9CJWgRTFdKBRRKbsHZfFhJrzPYQGXfxGIE", // { "role": "Viewer", "email": "access.token@email.ignore", "info": { "roles": [ "access-dev", "access-ops" ] }}
 			RoleAttributePath: "role",
 			OrgAttributePath:  "info.roles",
 			OrgMapping:        []string{"access-dev:org_dev:Admin", "access-ops:org_engineering:Editor"},
-			ExpectedEmail:     "access.token@example.com",
+			ExpectedEmail:     "access.token@email.ignore",
 			ExpectedOrgRoles:  map[int64]org.RoleType{4: org.RoleAdmin, 5: org.RoleEditor},
 		},
 		{
 			Name:         "Given a valid access token and ID token, prefer ID token",
 			ResponseBody: map[string]any{},
 			OAuth2Extra: map[string]any{
-				// { "role": "Admin", "email": "id.token@example.com" }
+				// { "role": "Admin", "email": "id.token@email.ignore" }
 				"id_token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJyb2xlIjoiQWRtaW4iLCJlbWFpbCI6ImlkLnRva2VuQGV4YW1wbGUuY29tIn0.T8wcoOOPQ_av9VsOFoYJZGNFGJgG0d3LPDvtxvgODkU",
 			},
-			AccessToken:       "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJyb2xlIjoiRWRpdG9yIiwiZW1haWwiOiJhY2Nlc3MudG9rZW5AZXhhbXBsZS5jb20ifQ.oVEMSJVqBwrGXOcwGgXL_8J-CZhgFVPjXXSqzPJQ5JU", // { "role": "Editor", "email": "access.token@example.com" }
+			AccessToken:       "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJyb2xlIjoiRWRpdG9yIiwiZW1haWwiOiJhY2Nlc3MudG9rZW5AZXhhbXBsZS5jb20ifQ.oVEMSJVqBwrGXOcwGgXL_8J-CZhgFVPjXXSqzPJQ5JU", // { "role": "Editor", "email": "access.token@email.ignore" }
 			RoleAttributePath: "role",
-			ExpectedEmail:     "id.token@example.com",
+			ExpectedEmail:     "id.token@email.ignore",
 			ExpectedOrgRoles:  map[int64]org.RoleType{2: org.RoleAdmin},
 		},
 		{
 			Name:         "Given a valid access token with no email, ID token with no role, API response with no data, merge",
 			ResponseBody: map[string]any{},
 			OAuth2Extra: map[string]any{
-				// { "email": "id.token@example.com" }
+				// { "email": "id.token@email.ignore" }
 				"id_token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6ImlkLnRva2VuQGV4YW1wbGUuY29tIn0.k5GwPcZvGe2BE_jgwN0ntz0nz4KlYhEd0hRRLApkTJ4",
 			},
 			AccessToken:       "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJyb2xlIjoiRWRpdG9yIn0.gfnKWZKNFNqrILhHFzabBVEWnJJIZBmQSBwLPCHhLUY", // { "role": "Editor" }
 			RoleAttributePath: "role",
-			ExpectedEmail:     "id.token@example.com",
+			ExpectedEmail:     "id.token@email.ignore",
 			ExpectedOrgRoles:  map[int64]org.RoleType{2: org.RoleEditor},
 		},
 		{
@@ -491,9 +491,9 @@ func TestUserInfoSearchesForEmailAndOrgRoles(t *testing.T) {
 			AllowAssignGrafanaAdmin: true,
 			ResponseBody:            map[string]any{},
 			OAuth2Extra:             map[string]any{},
-			AccessToken:             "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJyb2xlIjoiR3JhZmFuYUFkbWluIiwiZW1haWwiOiJhY2Nlc3MudG9rZW5AZXhhbXBsZS5jb20ifQ.fJPjMgZW9bOYXOLgOUekNQmNrVbUNhU1iqQJwqFWzUY", // { "role": "GrafanaAdmin", "email": "access.token@example.com" }
+			AccessToken:             "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJyb2xlIjoiR3JhZmFuYUFkbWluIiwiZW1haWwiOiJhY2Nlc3MudG9rZW5AZXhhbXBsZS5jb20ifQ.fJPjMgZW9bOYXOLgOUekNQmNrVbUNhU1iqQJwqFWzUY", // { "role": "GrafanaAdmin", "email": "access.token@email.ignore" }
 			RoleAttributePath:       "role",
-			ExpectedEmail:           "access.token@example.com",
+			ExpectedEmail:           "access.token@email.ignore",
 			ExpectedGrafanaAdmin:    trueBoolPtr(),
 			ExpectedOrgRoles:        map[int64]org.RoleType{2: org.RoleAdmin},
 		},
@@ -605,7 +605,7 @@ func TestUserInfoSearchesForLogin(t *testing.T) {
 		{
 			Name: "Given a valid id_token, a valid login path, no API response, use id_token",
 			OAuth2Extra: map[string]any{
-				// { "login": "johndoe", "email": "john.doe@example.com" }
+				// { "login": "johndoe", "email": "john.doe@email.ignore" }
 				"id_token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJsb2dpbiI6ImpvaG5kb2UiLCJlbWFpbCI6ImpvaG4uZG9lQGV4YW1wbGUuY29tIn0.sg4sRJCNpax_76XMgr277fdxhjjtNSWXKIOFv4_GJN8",
 			},
 			LoginAttributePath: "role",
@@ -614,7 +614,7 @@ func TestUserInfoSearchesForLogin(t *testing.T) {
 		{
 			Name: "Given a valid id_token, no login path, no API response, use id_token",
 			OAuth2Extra: map[string]any{
-				// { "login": "johndoe", "email": "john.doe@example.com" }
+				// { "login": "johndoe", "email": "john.doe@email.ignore" }
 				"id_token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJsb2dpbiI6ImpvaG5kb2UiLCJlbWFpbCI6ImpvaG4uZG9lQGV4YW1wbGUuY29tIn0.sg4sRJCNpax_76XMgr277fdxhjjtNSWXKIOFv4_GJN8",
 			},
 			LoginAttributePath: "",
@@ -624,7 +624,7 @@ func TestUserInfoSearchesForLogin(t *testing.T) {
 			Name: "Given no id_token, a valid login path, a valid API response, use API response",
 			ResponseBody: map[string]any{
 				"user_uid": "johndoe",
-				"email":    "john.doe@example.com",
+				"email":    "john.doe@email.ignore",
 			},
 			LoginAttributePath: "user_uid",
 			ExpectedLogin:      "johndoe",
@@ -701,7 +701,7 @@ func TestUserInfoSearchesForName(t *testing.T) {
 		{
 			Name: "Given a valid id_token, a valid name path, no API response, use id_token",
 			OAuth2Extra: map[string]any{
-				// { "name": "John Doe", "login": "johndoe", "email": "john.doe@example.com" }
+				// { "name": "John Doe", "login": "johndoe", "email": "john.doe@email.ignore" }
 				"id_token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJsb2dpbiI6ImpvaG5kb2UiLCJlbWFpbCI6ImpvaG4uZG9lQGV4YW1wbGUuY29tIiwibmFtZSI6IkpvaG4gRG9lIn0.oMsXH0mHxUSYMXh6FonZIWh8LgNIcYbKRLSO1bwnfSI",
 			},
 			NameAttributePath: "name",
@@ -710,7 +710,7 @@ func TestUserInfoSearchesForName(t *testing.T) {
 		{
 			Name: "Given a valid id_token, no name path, no API response, use id_token",
 			OAuth2Extra: map[string]any{
-				// { "name": "John Doe", "login": "johndoe", "email": "john.doe@example.com" }
+				// { "name": "John Doe", "login": "johndoe", "email": "john.doe@email.ignore" }
 				"id_token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJsb2dpbiI6ImpvaG5kb2UiLCJlbWFpbCI6ImpvaG4uZG9lQGV4YW1wbGUuY29tIiwibmFtZSI6IkpvaG4gRG9lIn0.oMsXH0mHxUSYMXh6FonZIWh8LgNIcYbKRLSO1bwnfSI",
 			},
 			NameAttributePath: "",
@@ -721,7 +721,7 @@ func TestUserInfoSearchesForName(t *testing.T) {
 			ResponseBody: map[string]any{
 				"user_name": "John Doe",
 				"login":     "johndoe",
-				"email":     "john.doe@example.com",
+				"email":     "john.doe@email.ignore",
 			},
 			NameAttributePath: "user_name",
 			ExpectedName:      "John Doe",
@@ -870,10 +870,10 @@ func TestPayloadCompression(t *testing.T) {
 		{
 			Name: "Given a valid DEFLATE compressed id_token, return userInfo",
 			OAuth2Extra: map[string]any{
-				// { "role": "Admin", "email": "john.doe@example.com" }
+				// { "role": "Admin", "email": "john.doe@email.ignore" }
 				"id_token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCIsInppcCI6IkRFRiJ9.eJyrVkrNTczMUbJSysrPyNNLyU91SK1IzC3ISdVLzs9V0lEqys9JBco6puRm5inVAgCFRw_6.XrV4ZKhw19dTcnviXanBD8lwjeALCYtDiESMmGzC-ho",
 			},
-			ExpectedEmail: "john.doe@example.com",
+			ExpectedEmail: "john.doe@email.ignore",
 		},
 		{
 			Name: "Given a valid DEFLATE compressed id_token with numeric header, return userInfo",
@@ -881,12 +881,12 @@ func TestPayloadCompression(t *testing.T) {
 				// Generated from https://token.dev/
 				"id_token": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiIsInZlciI6NH0.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIiwiYWRtaW4iOnRydWUsImlhdCI6MTY0MjUxNjYwNSwiZXhwIjoxNjQyNTIwMjA1LCJlbWFpbCI6ImpvaG4uZG9lQGV4YW1wbGUuY29tIn0.ANndoPWIHNjKPG8na7UUq7nan1RgF8-ze8STU31RXcA",
 			},
-			ExpectedEmail: "john.doe@example.com",
+			ExpectedEmail: "john.doe@email.ignore",
 		},
 		{
 			Name: "Given an invalid DEFLATE compressed id_token, return nil",
 			OAuth2Extra: map[string]any{
-				// { "role": "Admin", "email": "john.doe@example.com" }
+				// { "role": "Admin", "email": "john.doe@email.ignore" }
 				"id_token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCIsInppcCI6IkRFRiJ9.00eJyrVkrNTczMUbJSysrPyNNLyU91SK1IzC3ISdVLzs9V0lEqys9JBco6puRm5inVAgCFRw_6.XrV4ZKhw19dTcnviXanBD8lwjeALCYtDiESMmGzC-ho",
 			},
 			ExpectedEmail: "",
@@ -894,7 +894,7 @@ func TestPayloadCompression(t *testing.T) {
 		{
 			Name: "Given an unsupported GZIP compressed id_token, return nil",
 			OAuth2Extra: map[string]any{
-				// { "role": "Admin", "email": "john.doe@example.com" }
+				// { "role": "Admin", "email": "john.doe@email.ignore" }
 				"id_token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCIsInppcCI6IkdaSVAifQ.H4sIAAAAAAAAAKtWSs1NzMxRslLKys_I00vJT3VIrUjMLchJ1UvOz1XSUSrKz0kFyjqm5GbmKdUCANotxTkvAAAA.85AXm3JOF5qflEA0goDFvlbZl2q3eFvqVcehz860W-o",
 			},
 			ExpectedEmail: "",

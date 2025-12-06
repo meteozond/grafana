@@ -184,7 +184,7 @@ func addAlertingConfig(t *testing.T, env *server.TestEnv) {
 						"type": "email",
 						"isDefault": true,
 						"settings": {
-							"addresses": "<example@email.com>"
+							"addresses": "<example@email.ignore>"
 						},
 						"secureSettings": {
 							"secure-value": "secret"

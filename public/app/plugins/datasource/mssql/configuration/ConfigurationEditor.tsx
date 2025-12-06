@@ -358,7 +358,7 @@ export const ConfigurationEditor = (props: DataSourcePluginOptionsEditorProps<Ms
                 placeholder={
                   jsonData.authenticationType === MSSQLAuthenticationType.kerberosRaw
                     ? // eslint-disable-next-line @grafana/i18n/no-untranslated-strings
-                      'name@EXAMPLE.COM'
+                      'name@email.ignore'
                     : t('configuration.configuration-editor.placeholder-user', 'user')
                 }
                 onChange={onDSOptionChanged('user')}

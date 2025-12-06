@@ -4,7 +4,7 @@ metadata:
   name: provisioned-team
 spec:
   title: "Provisioned Team"
-  email: provisioned@example.com
+  email: provisioned@email.ignore
   provisioned: true
   externalUID: provisioned-uid
 

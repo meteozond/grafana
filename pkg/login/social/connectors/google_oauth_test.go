@@ -53,7 +53,7 @@ func TestSocialGoogle_retrieveGroups(t *testing.T) {
 			args: args{
 				client: &http.Client{},
 				userData: &googleUserData{
-					Email: "test@example.com",
+					Email: "test@email.ignore",
 				},
 			},
 			want:    nil,
@@ -79,7 +79,7 @@ func TestSocialGoogle_retrieveGroups(t *testing.T) {
 					},
 				},
 				userData: &googleUserData{
-					Email: "test@example.com",
+					Email: "test@email.ignore",
 				},
 			},
 			want:    []string{},
@@ -99,7 +99,7 @@ func TestSocialGoogle_retrieveGroups(t *testing.T) {
 					},
 				},
 				userData: &googleUserData{
-					Email: "test@example.com",
+					Email: "test@email.ignore",
 				},
 			},
 			want:    nil,
@@ -150,7 +150,7 @@ func TestSocialGoogle_retrieveGroups(t *testing.T) {
 					},
 				},
 				userData: &googleUserData{
-					Email: "test@example.com",
+					Email: "test@email.ignore",
 				},
 			},
 			want:    []string{"test-group@google.com", "test-group-2@google.com"},
@@ -183,7 +183,7 @@ func TestSocialGoogle_retrieveGroups(t *testing.T) {
 					},
 				},
 				userData: &googleUserData{
-					Email: "test@example.com",
+					Email: "test@email.ignore",
 				},
 			},
 			want:    []string{"test-group@google.com"},
@@ -280,7 +280,7 @@ func TestSocialGoogle_UserInfo(t *testing.T) {
 	sig, err := jose.NewSigner(jose.SigningKey{Algorithm: jose.ES256, Key: testKey}, (&jose.SignerOptions{}).WithType("JWT"))
 	require.NoError(t, err)
 	idMap := map[string]any{
-		"email":          "test@example.com",
+		"email":          "test@email.ignore",
 		"name":           "Test User",
 		"hd":             "example.com",
 		"email_verified": true,
@@ -338,8 +338,8 @@ func TestSocialGoogle_UserInfo(t *testing.T) {
 			},
 			wantData: &social.BasicUserInfo{
 				Id:    "88888888888888",
-				Login: "test@example.com",
-				Email: "test@example.com",
+				Login: "test@email.ignore",
+				Email: "test@email.ignore",
 				Name:  "Test User",
 			},
 			wantErr: false,
@@ -356,8 +356,8 @@ func TestSocialGoogle_UserInfo(t *testing.T) {
 			},
 			wantData: &social.BasicUserInfo{
 				Id:     "88888888888888",
-				Login:  "test@example.com",
-				Email:  "test@example.com",
+				Login:  "test@email.ignore",
+				Email:  "test@email.ignore",
 				Name:   "Test User",
 				Groups: []string{"test-group@google.com"},
 			},
@@ -378,7 +378,7 @@ func TestSocialGoogle_UserInfo(t *testing.T) {
 							_, _ = resp.WriteString(`{
                                 "id": "99999999999999",
                                 "name": "Test User",
-                                "email": "test@example.com",
+                                "email": "test@email.ignore",
                                 "verified_email": true
                             }`)
 							return resp.Result(), nil
@@ -388,8 +388,8 @@ func TestSocialGoogle_UserInfo(t *testing.T) {
 			},
 			wantData: &social.BasicUserInfo{
 				Id:    "99999999999999",
-				Login: "test@example.com",
-				Email: "test@example.com",
+				Login: "test@email.ignore",
+				Email: "test@email.ignore",
 				Name:  "Test User",
 			},
 			wantErr: false,
@@ -408,7 +408,7 @@ func TestSocialGoogle_UserInfo(t *testing.T) {
 							resp := httptest.NewRecorder()
 							_, _ = resp.WriteString(`{
                                 "name": "Test User",
-                                "email": "test@example.com",
+                                "email": "test@email.ignore",
                                 "verified_email": true
                             }`)
 							return resp.Result(), nil
@@ -496,7 +496,7 @@ func TestSocialGoogle_UserInfo(t *testing.T) {
 							_, _ = resp.WriteString(`{
                                 "sub": "92222222222222222",
                                 "name": "Test User",
-                                "email": "test@example.com",
+                                "email": "test@email.ignore",
                                 "email_verified": true
                             }`)
 							return resp.Result(), nil
@@ -507,8 +507,8 @@ func TestSocialGoogle_UserInfo(t *testing.T) {
 			wantData: &social.BasicUserInfo{
 				Id:    "92222222222222222",
 				Name:  "Test User",
-				Email: "test@example.com",
-				Login: "test@example.com",
+				Email: "test@email.ignore",
+				Login: "test@email.ignore",
 			},
 			wantErr: false,
 		}, {
@@ -525,7 +525,7 @@ func TestSocialGoogle_UserInfo(t *testing.T) {
 							_, _ = resp.WriteString(`{
                                 "sub": "92222222222222222",
                                 "name": "Test User",
-                                "email": "test@example.com",
+                                "email": "test@email.ignore",
                                 "email_verified": false
                             }`)
 							return resp.Result(), nil
@@ -549,8 +549,8 @@ func TestSocialGoogle_UserInfo(t *testing.T) {
 			},
 			wantData: &social.BasicUserInfo{
 				Id:     "88888888888888",
-				Login:  "test@example.com",
-				Email:  "test@example.com",
+				Login:  "test@email.ignore",
+				Email:  "test@email.ignore",
 				Name:   "Test User",
 				Groups: []string{"test-group@google.com"},
 			},
@@ -570,8 +570,8 @@ func TestSocialGoogle_UserInfo(t *testing.T) {
 			},
 			wantData: &social.BasicUserInfo{
 				Id:     "88888888888888",
-				Login:  "test@example.com",
-				Email:  "test@example.com",
+				Login:  "test@email.ignore",
+				Email:  "test@email.ignore",
 				Name:   "Test User",
 				Groups: []string{"test-group@google.com"},
 			},
@@ -590,8 +590,8 @@ func TestSocialGoogle_UserInfo(t *testing.T) {
 			},
 			wantData: &social.BasicUserInfo{
 				Id:             "88888888888888",
-				Login:          "test@example.com",
-				Email:          "test@example.com",
+				Login:          "test@email.ignore",
+				Email:          "test@email.ignore",
 				Name:           "Test User",
 				OrgRoles:       map[int64]org.RoleType{1: org.RoleAdmin},
 				IsGrafanaAdmin: nil,
@@ -610,8 +610,8 @@ func TestSocialGoogle_UserInfo(t *testing.T) {
 			},
 			wantData: &social.BasicUserInfo{
 				Id:             "88888888888888",
-				Login:          "test@example.com",
-				Email:          "test@example.com",
+				Login:          "test@email.ignore",
+				Email:          "test@email.ignore",
 				Name:           "Test User",
 				OrgRoles:       map[int64]org.RoleType{1: org.RoleAdmin},
 				IsGrafanaAdmin: trueBoolPtr(),
@@ -630,8 +630,8 @@ func TestSocialGoogle_UserInfo(t *testing.T) {
 			},
 			wantData: &social.BasicUserInfo{
 				Id:       "88888888888888",
-				Login:    "test@example.com",
-				Email:    "test@example.com",
+				Login:    "test@email.ignore",
+				Email:    "test@email.ignore",
 				Name:     "Test User",
 				OrgRoles: map[int64]org.RoleType{1: org.RoleEditor},
 				Groups:   []string{"test-group@google.com"},
@@ -650,8 +650,8 @@ func TestSocialGoogle_UserInfo(t *testing.T) {
 			},
 			wantData: &social.BasicUserInfo{
 				Id:       "88888888888888",
-				Login:    "test@example.com",
-				Email:    "test@example.com",
+				Login:    "test@email.ignore",
+				Email:    "test@email.ignore",
 				Name:     "Test User",
 				OrgRoles: map[int64]org.RoleType{1: org.RoleEditor},
 				Groups:   []string{"test-group@google.com"},
@@ -670,8 +670,8 @@ func TestSocialGoogle_UserInfo(t *testing.T) {
 			},
 			wantData: &social.BasicUserInfo{
 				Id:       "88888888888888",
-				Login:    "test@example.com",
-				Email:    "test@example.com",
+				Login:    "test@email.ignore",
+				Email:    "test@email.ignore",
 				Name:     "Test User",
 				OrgRoles: map[int64]org.RoleType{4: org.RoleEditor, 5: org.RoleViewer},
 				Groups:   []string{"test-group@google.com"},

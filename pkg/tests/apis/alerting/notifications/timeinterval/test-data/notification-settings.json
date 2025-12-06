@@ -62,7 +62,7 @@
             "type": "email",
             "name": "email receiver",
             "settings": {
-              "addresses": "<example@email.com>"
+              "addresses": "<example@email.ignore>"
             }
           }
         ]

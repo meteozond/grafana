@@ -10,7 +10,7 @@ import { MSSQLAuthenticationType, MssqlOptions } from '../types';
 export const UsernameMessage = (
   <span>
     <Trans i18nKey="configuration.kerberos.username-message">
-      Use the format <code>user@EXAMPLE.COM</code>. Realm is derived from the username.
+      Use the format <code>user@email.ignore</code>. Realm is derived from the username.
     </Trans>
   </span>
 );
@@ -50,7 +50,7 @@ export const KerberosConfig = (props: DataSourcePluginOptionsEditorProps<MssqlOp
           >
             <Input
               value={settings.user || ''}
-              placeholder={t('configuration.kerberos-config.placeholder-username', 'name@EXAMPLE.COM')}
+              placeholder={t('configuration.kerberos-config.placeholder-username', 'name@email.ignore')}
               onChange={(e) => onOptionsChange({ ...settings, ...{ ['user']: e.currentTarget.value } })}
               width={LONG_WIDTH}
             />
@@ -109,7 +109,7 @@ export const KerberosConfig = (props: DataSourcePluginOptionsEditorProps<MssqlOp
           >
             <Input
               value={settings.user || ''}
-              placeholder={t('configuration.kerberos-config.placeholder-username', 'name@EXAMPLE.COM')}
+              placeholder={t('configuration.kerberos-config.placeholder-username', 'name@email.ignore')}
               onChange={(e) => onOptionsChange({ ...settings, ...{ ['user']: e.currentTarget.value } })}
               width={LONG_WIDTH}
             />

@@ -80,7 +80,7 @@ describe('ScopedResourceClient', () => {
     });
 
     it('should handle login with special characters and numbers', async () => {
-      contextSrv.user.login = 'user@example.com';
+      contextSrv.user.login = 'user@email.ignore';
 
       const obj = { metadata: {}, spec: {} };
       await client.create(obj);

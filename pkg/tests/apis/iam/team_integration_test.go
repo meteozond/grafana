@@ -242,7 +242,7 @@ func doTeamCRUDTestsUsingTheNewAPIs(t *testing.T, helper *apis.K8sTestHelper) {
 		// only matters when legacy storage is involved
 		env := helper.GetEnv()
 		res, err := env.SQLStore.GetSqlxSession().Exec(ctx, "INSERT INTO team (org_id, uid, name, email, is_provisioned, external_uid, created, updated) VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
-			helper.Org1.Admin.Identity.GetOrgID(), "t000000001", "List Team 1", "list-team-1@example.com", nil, nil, time.Now(), time.Now())
+			helper.Org1.Admin.Identity.GetOrgID(), "t000000001", "List Team 1", "list-team-1@email.ignore", nil, nil, time.Now(), time.Now())
 		require.NoError(t, err)
 		require.NotNil(t, res)
 
@@ -268,7 +268,7 @@ func doTeamCRUDTestsUsingTheLegacyAPIs(t *testing.T, helper *apis.K8sTestHelper,
 
 		legacyTeamPayload := `{
 			"name": "Test Team 2",
-			"email": "testteam2@example.com"
+			"email": "testteam2@email.ignore"
 		}`
 
 		type legacyCreateResponse struct {
@@ -293,7 +293,7 @@ func doTeamCRUDTestsUsingTheLegacyAPIs(t *testing.T, helper *apis.K8sTestHelper,
 
 		teamSpec := team.Object["spec"].(map[string]interface{})
 		require.Equal(t, "Test Team 2", teamSpec["title"])
-		require.Equal(t, "testteam2@example.com", teamSpec["email"])
+		require.Equal(t, "testteam2@email.ignore", teamSpec["email"])
 		require.Equal(t, false, teamSpec["provisioned"])
 
 		require.Equal(t, rsp.Result.UID, team.GetName())
@@ -302,7 +302,7 @@ func doTeamCRUDTestsUsingTheLegacyAPIs(t *testing.T, helper *apis.K8sTestHelper,
 		// Updating the team is not supported in Mode2 if the team has been created using the legacy APIs
 		if mode < rest.Mode2 {
 			team.Object["spec"].(map[string]interface{})["title"] = "Updated Test Team 2"
-			team.Object["spec"].(map[string]interface{})["email"] = "updated@example.com"
+			team.Object["spec"].(map[string]interface{})["email"] = "updated@email.ignore"
 
 			updatedTeam, err := teamClient.Resource.Update(ctx, team, metav1.UpdateOptions{})
 			require.NoError(t, err)
@@ -310,7 +310,7 @@ func doTeamCRUDTestsUsingTheLegacyAPIs(t *testing.T, helper *apis.K8sTestHelper,
 
 			updatedSpec := updatedTeam.Object["spec"].(map[string]interface{})
 			require.Equal(t, "Updated Test Team 2", updatedSpec["title"])
-			require.Equal(t, "updated@example.com", updatedSpec["email"])
+			require.Equal(t, "updated@email.ignore", updatedSpec["email"])
 			require.Equal(t, false, updatedSpec["provisioned"])
 
 			verifiedTeam, err := teamClient.Resource.Get(ctx, rsp.Result.UID, metav1.GetOptions{})
@@ -319,7 +319,7 @@ func doTeamCRUDTestsUsingTheLegacyAPIs(t *testing.T, helper *apis.K8sTestHelper,
 
 			verifiedSpec := verifiedTeam.Object["spec"].(map[string]interface{})
 			require.Equal(t, "Updated Test Team 2", verifiedSpec["title"])
-			require.Equal(t, "updated@example.com", verifiedSpec["email"])
+			require.Equal(t, "updated@email.ignore", verifiedSpec["email"])
 			require.Equal(t, false, verifiedSpec["provisioned"])
 		}
 

@@ -65,7 +65,7 @@ const mockConfig = getMockConfig((amConfigBuilder) =>
         .addRoute((rb) => rb.withReceiver('slack').addMatcher('tomato', MatcherOperator.equal, 'red'))
         .addRoute((rb) => rb.withReceiver('opsgenie').addMatcher('team', MatcherOperator.equal, 'operations'))
     )
-    .addReceivers((b) => b.withName('email').addEmailConfig((eb) => eb.withTo('test@example.com')))
+    .addReceivers((b) => b.withName('email').addEmailConfig((eb) => eb.withTo('test@email.ignore')))
     .addReceivers((b) => b.withName('slack'))
     .addReceivers((b) => b.withName('opsgenie'))
 );

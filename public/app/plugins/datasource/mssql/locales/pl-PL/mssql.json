@@ -100,7 +100,7 @@
       "title-user-permission": "Uprawnienia użytkownika"
     },
     "kerberos": {
-      "username-message": "Użyj formatu <1>użytkownik@EXAMPLE.COM</1>. Dziedzina pochodzi z nazwy użytkownika."
+      "username-message": "Użyj formatu <1>użytkownik@email.ignore</1>. Dziedzina pochodzi z nazwy użytkownika."
     },
     "kerberos-advanced-settings": {
       "description-dns-lookup-kdc": "Określ, czy rekordy DNS „SRV” powinny być używane do lokalizowania KDC i innych serwerów dla domeny. Domyślnie jest to <1>{{default}}</1>.",
@@ -119,7 +119,7 @@
       "label-keytab": "Windows AD: plik Keytab",
       "label-keytab-file-path": "Ścieżka do pliku Keytab",
       "label-username": "Nazwa użytkownika",
-      "placeholder-username": "nazwa@EXAMPLE.COM",
+      "placeholder-username": "nazwa@email.ignore",
       "required-credential-cache-file-path": "Wymagana jest ścieżka do pliku pamięci podręcznej danych uwierzytelniających",
       "required-credential-cache-path": "Wymagana jest ścieżka do pamięci podręcznej danych uwierzytelniających",
       "required-username": "Nazwa użytkownika jest wymagana"

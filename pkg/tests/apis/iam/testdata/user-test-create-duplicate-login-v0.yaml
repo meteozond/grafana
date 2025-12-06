@@ -4,7 +4,7 @@ metadata:
   namespace: default
   name: testuser-login-1
 spec:
-  email: testuser-login-1@example.com
+  email: testuser-login-1@email.ignore
   login: testuser-login-1
   title: Test User Login 1
   provisioned: false

@@ -12,7 +12,7 @@ func TestAuthorSignature(t *testing.T) {
 	t.Run("should store and retrieve author signature", func(t *testing.T) {
 		expected := CommitSignature{
 			Name:  "John Doe",
-			Email: "john@example.com",
+			Email: "john@email.ignore",
 			When:  time.Date(2024, 1, 1, 12, 0, 0, 0, time.UTC),
 		}
 
@@ -35,7 +35,7 @@ func TestAuthorSignature(t *testing.T) {
 	t.Run("should return copy of signature", func(t *testing.T) {
 		original := CommitSignature{
 			Name:  "John Doe",
-			Email: "john@example.com",
+			Email: "john@email.ignore",
 			When:  time.Now(),
 		}
 

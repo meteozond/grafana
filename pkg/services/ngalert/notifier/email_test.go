@@ -170,7 +170,7 @@ func TestEmailNotifierIntegration(t *testing.T) {
 			require.NotNil(t, sentMsg)
 
 			require.Equal(t, "\"Grafana Admin\" <from@address.com>", sentMsg.From)
-			require.Equal(t, sentMsg.To[0], "someops@example.com")
+			require.Equal(t, sentMsg.To[0], "someops@email.ignore")
 
 			require.Equal(t, c.expSubject, sentMsg.Subject)
 
@@ -193,8 +193,8 @@ func createSut(t *testing.T, messageTmpl string, subjectTmpl string, emailTmpl *
 	return alertingEmail.New(alertingEmail.Config{
 		SingleEmail: true,
 		Addresses: []string{
-			"someops@example.com",
-			"somedev@example.com",
+			"someops@email.ignore",
+			"somedev@email.ignore",
 		},
 		Message: messageTmpl,
 		Subject: subjectTmpl,

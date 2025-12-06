@@ -260,7 +260,7 @@ var validConfig = `{
 				"name": "email receiver",
 				"type": "email",
 				"settings": {
-					"addresses": "<example@email.com>"
+					"addresses": "<example@email.ignore>"
 				}
 			}]
 		}]

@@ -80,7 +80,7 @@ export const UserInviteForm = () => {
                 label={t('org.user-invite-form.label-email-or-username', 'Email or username')}
               >
                 {/* eslint-disable-next-line @grafana/i18n/no-untranslated-strings */}
-                <Input {...register('loginOrEmail', { required: true })} placeholder="email@example.com" />
+                <Input {...register('loginOrEmail', { required: true })} placeholder="email@email.ignore" />
               </Field>
               <Field invalid={!!errors.name} label={t('org.user-invite-form.label-name', 'Name')}>
                 <Input

@@ -54,7 +54,7 @@ const defaultAlertmanagerConfigJSON = `
 				"type": "email",
 				"disableResolveMessage": false,
 				"settings": {
-					"addresses": "\u003cexample@email.com\u003e"
+					"addresses": "\u003cexample@email.ignore\u003e"
 				},
 				"secureFields": {}
 			}]

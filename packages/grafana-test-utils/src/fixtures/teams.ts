@@ -18,7 +18,7 @@ export const MOCK_TEAMS = [
     },
     spec: {
       title: 'Test Team',
-      email: 'foo@example.com',
+      email: 'foo@email.ignore',
     },
     status: {},
   },

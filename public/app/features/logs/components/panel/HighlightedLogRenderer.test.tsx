@@ -55,7 +55,7 @@ describe('HighlightedLogRenderer', () => {
       "last": "Example"
     },
     "contact": {
-      "email": "alice@example.com",
+      "email": "alice@email.ignore",
       "phone": "+1-111-1234",
       "addresses": [
         {

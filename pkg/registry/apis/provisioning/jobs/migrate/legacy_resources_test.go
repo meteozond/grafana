@@ -509,7 +509,7 @@ func TestLegacyResourceResourceMigrator_Write(t *testing.T) {
 		mockSigner := signature.NewMockSigner(t)
 		signedCtx := repository.WithAuthorSignature(context.Background(), repository.CommitSignature{
 			Name:  "test-user",
-			Email: "test@example.com",
+			Email: "test@email.ignore",
 		})
 		mockSigner.On("Sign", mock.Anything, meta).
 			Return(signedCtx, nil)

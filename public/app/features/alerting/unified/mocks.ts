@@ -473,7 +473,7 @@ export const someCloudAlertManagerStatus: AlertmanagerStatus = {
         name: 'default-email',
         email_configs: [
           {
-            to: 'example@example.com',
+            to: 'example@email.ignore',
           },
         ],
       },

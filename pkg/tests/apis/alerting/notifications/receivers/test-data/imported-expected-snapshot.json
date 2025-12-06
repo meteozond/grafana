@@ -25,7 +25,7 @@
           {
             "disableResolveMessage": false,
             "settings": {
-              "addresses": "\u003cexample@email.com\u003e"
+              "addresses": "\u003cexample@email.ignore\u003e"
             },
             "type": "email",
             "uid": "",
@@ -125,7 +125,7 @@
             },
             "settings": {
               "auth_username": "alertmanager",
-              "from": "alertmanager@example.com",
+              "from": "alertmanager@email.ignore",
               "headers": {
                 "Subject": "test subject"
               },
@@ -138,7 +138,7 @@
               "tls_config": {
                 "insecure_skip_verify": false
               },
-              "to": "team@example.com"
+              "to": "team@email.ignore"
             },
             "type": "email",
             "uid": "",
@@ -179,7 +179,7 @@
               "description": "{{ template \"jira.default.description\" . }}",
               "http_config": {
                 "basic_auth": {
-                  "username": "alertmanager@example.com"
+                  "username": "alertmanager@email.ignore"
                 },
                 "enable_http2": true,
                 "follow_redirects": true,

@@ -184,7 +184,7 @@ LoadModule proxy_http_module modules/mod_proxy_http.so
 User daemon
 Group daemon
 </IfModule>
-ServerAdmin you@example.com
+ServerAdmin you@email.ignore
 <Directory />
     AllowOverride none
     Require all denied

@@ -4,7 +4,7 @@ metadata:
   generateName: team-
 spec:
   title: "Team with GenerateName"
-  email: genname@example.com
+  email: genname@email.ignore
   provisioned: false
 
 

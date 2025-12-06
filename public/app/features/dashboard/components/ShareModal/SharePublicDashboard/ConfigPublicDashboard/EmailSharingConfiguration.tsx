@@ -191,7 +191,7 @@ export const EmailSharingConfiguration = ({ dashboard }: { dashboard: DashboardM
                 <Input
                   className={styles.emailInput}
                   // eslint-disable-next-line @grafana/i18n/no-untranslated-strings
-                  placeholder="me@example.com"
+                  placeholder="me@email.ignore"
                   autoCapitalize="none"
                   {...register('email', {
                     required: t('public-dashboard.email-sharing.input-required-email-text', 'Email is required'),

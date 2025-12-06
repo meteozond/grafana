@@ -152,8 +152,8 @@ func setupTestRoles(t *testing.T, store db.DB) {
 		`INSERT INTO`+store.GetDialect().Quote("user")+`(id, org_id, uid, login, email, is_admin, is_service_account, created, updated, version)
 	VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?), (?, ?, ?, ?, ?, ?, ?, ?, ?, ?), (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
 		// Users
-		1, 1, "user-1", "user-1", "user-1@example.com", false, false, "2025-09-02 00:00:00", "2025-09-02 00:00:00", 0,
-		2, 1, "user-2", "user-2", "user-2@example.com", false, false, "2025-09-02 00:00:00", "2025-09-02 00:00:00", 0,
+		1, 1, "user-1", "user-1", "user-1@email.ignore", false, false, "2025-09-02 00:00:00", "2025-09-02 00:00:00", 0,
+		2, 1, "user-2", "user-2", "user-2@email.ignore", false, false, "2025-09-02 00:00:00", "2025-09-02 00:00:00", 0,
 		3, 1, "sa-1", "sa-1", "", false, true, "2025-09-02 00:00:00", "2025-09-02 00:00:00", 0,
 	)
 	require.NoError(t, err)

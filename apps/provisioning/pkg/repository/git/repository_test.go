@@ -330,7 +330,7 @@ func TestCreateSignature(t *testing.T) {
 	t.Run("should use context signature when available", func(t *testing.T) {
 		sig := repository.CommitSignature{
 			Name:  "John Doe",
-			Email: "john@example.com",
+			Email: "john@email.ignore",
 			When:  time.Date(2024, 1, 1, 12, 0, 0, 0, time.UTC),
 		}
 		ctx := repository.WithAuthorSignature(context.Background(), sig)
@@ -338,18 +338,18 @@ func TestCreateSignature(t *testing.T) {
 		author, committer := gitRepo.createSignature(ctx)
 
 		require.Equal(t, "John Doe", author.Name)
-		require.Equal(t, "john@example.com", author.Email)
+		require.Equal(t, "john@email.ignore", author.Email)
 		require.Equal(t, time.Date(2024, 1, 1, 12, 0, 0, 0, time.UTC), author.Time)
 
 		require.Equal(t, "John Doe", committer.Name)
-		require.Equal(t, "john@example.com", committer.Email)
+		require.Equal(t, "john@email.ignore", committer.Email)
 		require.Equal(t, time.Date(2024, 1, 1, 12, 0, 0, 0, time.UTC), committer.Time)
 	})
 
 	t.Run("should use current time when signature time is zero", func(t *testing.T) {
 		sig := repository.CommitSignature{
 			Name:  "John Doe",
-			Email: "john@example.com",
+			Email: "john@email.ignore",
 			When:  time.Time{}, // Zero time
 		}
 		ctx := repository.WithAuthorSignature(context.Background(), sig)
@@ -359,12 +359,12 @@ func TestCreateSignature(t *testing.T) {
 		after := time.Now()
 
 		require.Equal(t, "John Doe", author.Name)
-		require.Equal(t, "john@example.com", author.Email)
+		require.Equal(t, "john@email.ignore", author.Email)
 		require.True(t, author.Time.After(before.Add(-time.Second)))
 		require.True(t, author.Time.Before(after.Add(time.Second)))
 
 		require.Equal(t, "John Doe", committer.Name)
-		require.Equal(t, "john@example.com", committer.Email)
+		require.Equal(t, "john@email.ignore", committer.Email)
 		require.True(t, committer.Time.After(before.Add(-time.Second)))
 		require.True(t, committer.Time.Before(after.Add(time.Second)))
 	})
@@ -1752,7 +1752,7 @@ func TestGitRepository_createSignature(t *testing.T) {
 	t.Run("should use context signature when available", func(t *testing.T) {
 		sig := repository.CommitSignature{
 			Name:  "John Doe",
-			Email: "john@example.com",
+			Email: "john@email.ignore",
 			When:  time.Date(2024, 1, 1, 12, 0, 0, 0, time.UTC),
 		}
 		ctx := repository.WithAuthorSignature(context.Background(), sig)
@@ -1760,18 +1760,18 @@ func TestGitRepository_createSignature(t *testing.T) {
 		author, committer := gitRepo.createSignature(ctx)
 
 		require.Equal(t, "John Doe", author.Name)
-		require.Equal(t, "john@example.com", author.Email)
+		require.Equal(t, "john@email.ignore", author.Email)
 		require.Equal(t, time.Date(2024, 1, 1, 12, 0, 0, 0, time.UTC), author.Time)
 
 		require.Equal(t, "John Doe", committer.Name)
-		require.Equal(t, "john@example.com", committer.Email)
+		require.Equal(t, "john@email.ignore", committer.Email)
 		require.Equal(t, time.Date(2024, 1, 1, 12, 0, 0, 0, time.UTC), committer.Time)
 	})
 
 	t.Run("should fill in missing signature properties from default values", func(t *testing.T) {
 		sig := repository.CommitSignature{
 			Name:  "",
-			Email: "john@example.com",
+			Email: "john@email.ignore",
 		}
 		ctx := repository.WithAuthorSignature(context.Background(), sig)
 
@@ -1789,7 +1789,7 @@ func TestGitRepository_createSignature(t *testing.T) {
 	t.Run("should use current time when signature time is zero", func(t *testing.T) {
 		sig := repository.CommitSignature{
 			Name:  "John Doe",
-			Email: "john@example.com",
+			Email: "john@email.ignore",
 			When:  time.Time{}, // Zero time
 		}
 		ctx := repository.WithAuthorSignature(context.Background(), sig)
@@ -1799,12 +1799,12 @@ func TestGitRepository_createSignature(t *testing.T) {
 		after := time.Now()
 
 		require.Equal(t, "John Doe", author.Name)
-		require.Equal(t, "john@example.com", author.Email)
+		require.Equal(t, "john@email.ignore", author.Email)
 		require.True(t, author.Time.After(before.Add(-time.Second)))
 		require.True(t, author.Time.Before(after.Add(time.Second)))
 
 		require.Equal(t, "John Doe", committer.Name)
-		require.Equal(t, "john@example.com", committer.Email)
+		require.Equal(t, "john@email.ignore", committer.Email)
 		require.True(t, committer.Time.After(before.Add(-time.Second)))
 		require.True(t, committer.Time.Before(after.Add(time.Second)))
 	})
@@ -2015,7 +2015,7 @@ func TestGitRepository_commit(t *testing.T) {
 			comment:     "Test commit with author",
 			wantError:   false,
 			authorName:  "John Doe",
-			authorEmail: "john@example.com",
+			authorEmail: "john@email.ignore",
 		},
 		{
 			name: "failure - commit error",

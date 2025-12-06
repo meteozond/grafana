@@ -175,8 +175,8 @@ func TestSmtpSend(t *testing.T) {
 		defer span.End()
 
 		message := &Message{
-			From:    "from@example.com",
-			To:      []string{"rcpt@example.com"},
+			From:    "from@email.ignore",
+			To:      []string{"rcpt@email.ignore"},
 			Subject: "subject",
 			Body:    map[string]string{"text/plain": "hello world"},
 		}
@@ -227,8 +227,8 @@ func TestSmtpSend(t *testing.T) {
 		defer span.End()
 
 		message := &Message{
-			From:    "from@example.com",
-			To:      []string{"rcpt1@example.com", "rcpt2@example.com", "rcpt3@example.com"},
+			From:    "from@email.ignore",
+			To:      []string{"rcpt1@email.ignore", "rcpt2@email.ignore", "rcpt3@email.ignore"},
 			Subject: "subject",
 			Body:    map[string]string{"text/plain": "hello world"},
 		}
@@ -245,9 +245,9 @@ func TestSmtpSend(t *testing.T) {
 
 		rcpts := sentMsg.RcpttoRequestResponse()
 		require.EqualValues(t, [][]string{
-			{"RCPT TO:<rcpt1@example.com>", "250 Received"},
-			{"RCPT TO:<rcpt2@example.com>", "250 Received"},
-			{"RCPT TO:<rcpt3@example.com>", "250 Received"},
+			{"RCPT TO:<rcpt1@email.ignore>", "250 Received"},
+			{"RCPT TO:<rcpt2@email.ignore>", "250 Received"},
+			{"RCPT TO:<rcpt3@email.ignore>", "250 Received"},
 		}, rcpts)
 
 		// read the headers
@@ -286,11 +286,11 @@ func TestSmtpSend(t *testing.T) {
 		defer span.End()
 
 		msgs := []*Message{
-			{From: "from@example.com", To: []string{"rcpt1@example.com"},
+			{From: "from@email.ignore", To: []string{"rcpt1@email.ignore"},
 				Subject: "subject", Body: map[string]string{"text/plain": "hello world"}},
-			{From: "from@example.com", To: []string{"rcpt2@example.com"},
+			{From: "from@email.ignore", To: []string{"rcpt2@email.ignore"},
 				Subject: "subject", Body: map[string]string{"text/plain": "hello world"}},
-			{From: "from@example.com", To: []string{"rcpt3@example.com"},
+			{From: "from@email.ignore", To: []string{"rcpt3@email.ignore"},
 				Subject: "subject", Body: map[string]string{"text/plain": "hello world"}},
 		}
 
@@ -311,7 +311,7 @@ func TestSmtpSend(t *testing.T) {
 		for i, sentMsg := range messages {
 			rcpts := sentMsg.RcpttoRequestResponse()
 			assert.EqualValues(t, [][]string{
-				{fmt.Sprintf("RCPT TO:<rcpt%d@example.com>", i+1), "250 Received"},
+				{fmt.Sprintf("RCPT TO:<rcpt%d@email.ignore>", i+1), "250 Received"},
 			}, rcpts)
 
 			// read the headers

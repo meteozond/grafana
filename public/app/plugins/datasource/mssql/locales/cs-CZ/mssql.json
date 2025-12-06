@@ -100,7 +100,7 @@
       "title-user-permission": "Oprávnění uživatele"
     },
     "kerberos": {
-      "username-message": "Použijte formát <1>user@EXAMPLE.COM</1>. Oblast je odvozena od uživatelského jména."
+      "username-message": "Použijte formát <1>user@email.ignore</1>. Oblast je odvozena od uživatelského jména."
     },
     "kerberos-advanced-settings": {
       "description-dns-lookup-kdc": "Uveďte, zda by měly být k vyhledání KDC a dalších serverů pro oblast použity záznamy DNS „SRV“. Výchozí hodnota je <1>{{default}}</1>.",
@@ -119,7 +119,7 @@
       "label-keytab": "Windows AD: Keytab",
       "label-keytab-file-path": "Cesta k souboru keytab",
       "label-username": "Uživatelské jméno",
-      "placeholder-username": "name@EXAMPLE.COM",
+      "placeholder-username": "name@email.ignore",
       "required-credential-cache-file-path": "Je vyžadována cesta k souboru vyrovnávací paměti pověření",
       "required-credential-cache-path": "Je vyžadována cesta vyrovnávací paměti pověření",
       "required-username": "Uživatelské jméno je povinné"

@@ -100,7 +100,7 @@
       "title-user-permission": "ユーザー権限"
     },
     "kerberos": {
-      "username-message": "<1>user@EXAMPLE.COM</1>の形式を使用してください。レルムはユーザー名から派生します。"
+      "username-message": "<1>user@email.ignore</1>の形式を使用してください。レルムはユーザー名から派生します。"
     },
     "kerberos-advanced-settings": {
       "description-dns-lookup-kdc": "DNS「SRV」レコードを使用して、レルムのKDCやその他のサーバーを特定するかどうかを示します。デフォルトは<1>{{default}}</1>です。",
@@ -119,7 +119,7 @@
       "label-keytab": "Windows AD：Keytab",
       "label-keytab-file-path": "Keytabファイルパス",
       "label-username": "ユーザー名",
-      "placeholder-username": "name@example.com",
+      "placeholder-username": "name@email.ignore",
       "required-credential-cache-file-path": "認証情報キャッシュファイルパスが必要です",
       "required-credential-cache-path": "認証情報キャッシュパスが必要です",
       "required-username": "ユーザー名が必要です"

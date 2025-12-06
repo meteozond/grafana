@@ -11,7 +11,7 @@
   "title_ngram": "example",
   "title_phrase": "example",
   "fields": {
-    "email": "example@example.com",
+    "email": "example@email.ignore",
     "login": "example"
   }
 }

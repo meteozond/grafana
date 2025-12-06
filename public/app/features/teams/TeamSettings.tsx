@@ -86,7 +86,7 @@ const TeamSettings = ({ team }: Props) => {
               <Input
                 {...register('email')}
                 // eslint-disable-next-line @grafana/i18n/no-untranslated-strings
-                placeholder="team@email.com"
+                placeholder="team@email.ignore"
                 type="email"
                 id="email-input"
               />

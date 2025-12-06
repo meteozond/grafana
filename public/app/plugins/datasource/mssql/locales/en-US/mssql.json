@@ -100,7 +100,7 @@
       "title-user-permission": "User Permission"
     },
     "kerberos": {
-      "username-message": "Use the format <1>user@EXAMPLE.COM</1>. Realm is derived from the username."
+      "username-message": "Use the format <1>user@email.ignore</1>. Realm is derived from the username."
     },
     "kerberos-advanced-settings": {
       "description-dns-lookup-kdc": "Indicate whether DNS `SRV` records should be used to locate the KDCs and other servers for a realm. The default is <1>{{default}}</1>.",
@@ -119,7 +119,7 @@
       "label-keytab": "Windows AD: Keytab",
       "label-keytab-file-path": "Keytab file path",
       "label-username": "Username",
-      "placeholder-username": "name@EXAMPLE.COM",
+      "placeholder-username": "name@email.ignore",
       "required-credential-cache-file-path": "Credential cache file path is required",
       "required-credential-cache-path": "Credential cache path is required",
       "required-username": "Username is required"

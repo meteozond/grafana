@@ -29,10 +29,10 @@ import (
 )
 
 const (
-	testLogin         = "test@example.com"
+	testLogin         = "test@email.ignore"
 	testPassword      = "password"
 	nonExistingOrgID  = 1000
-	existingTestLogin = "existing@example.com"
+	existingTestLogin = "existing@email.ignore"
 )
 
 func TestAdminAPIEndpoint(t *testing.T) {
@@ -231,7 +231,7 @@ func TestAdminAPIEndpoint(t *testing.T) {
 
 			respJSON, err := simplejson.NewJson(sc.resp.Body.Bytes())
 			require.NoError(t, err)
-			assert.Equal(t, "User with email '' or username 'existing@example.com' already exists", respJSON.Get("message").MustString())
+			assert.Equal(t, "User with email '' or username 'existing@email.ignore' already exists", respJSON.Get("message").MustString())
 		})
 	})
 }

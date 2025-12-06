@@ -123,7 +123,7 @@ func TestGetUserFromLDAPAPIEndpoint_OrgNotfound(t *testing.T) {
 	isAdmin := true
 	userSearchResult := &login.ExternalUserInfo{
 		Name:           "John Doe",
-		Email:          "john.doe@example.com",
+		Email:          "john.doe@email.ignore",
 		Login:          "johndoe",
 		Groups:         []string{"cn=admins,ou=groups,dc=grafana,dc=org"},
 		OrgRoles:       map[int64]org.RoleType{1: org.RoleAdmin, 2: org.RoleViewer},
@@ -193,7 +193,7 @@ func TestGetUserFromLDAPAPIEndpoint(t *testing.T) {
 	isAdmin := true
 	userSearchResult := &login.ExternalUserInfo{
 		Name:           "John Doe",
-		Email:          "john.doe@example.com",
+		Email:          "john.doe@email.ignore",
 		Login:          "johndoe",
 		Groups:         []string{"cn=admins,ou=groups,dc=grafana,dc=org", "another-group-not-matched"},
 		OrgRoles:       map[int64]org.RoleType{1: org.RoleAdmin},
@@ -261,7 +261,7 @@ func TestGetUserFromLDAPAPIEndpoint(t *testing.T) {
 				"cfgAttrValue": "ldap-surname", "ldapValue": "Doe"
 			},
 			"email": {
-				"cfgAttrValue": "ldap-email", "ldapValue": "john.doe@example.com"
+				"cfgAttrValue": "ldap-email", "ldapValue": "john.doe@email.ignore"
 			},
 			"login": {
 				"cfgAttrValue": "ldap-username", "ldapValue": "johndoe"
@@ -284,7 +284,7 @@ func TestGetUserFromLDAPAPIEndpoint_WithTeamHandler(t *testing.T) {
 	isAdmin := true
 	userSearchResult := &login.ExternalUserInfo{
 		Name:           "John Doe",
-		Email:          "john.doe@example.com",
+		Email:          "john.doe@email.ignore",
 		Login:          "johndoe",
 		Groups:         []string{"cn=admins,ou=groups,dc=grafana,dc=org"},
 		OrgRoles:       map[int64]org.RoleType{1: org.RoleAdmin},
@@ -347,7 +347,7 @@ func TestGetUserFromLDAPAPIEndpoint_WithTeamHandler(t *testing.T) {
 				"cfgAttrValue": "ldap-surname", "ldapValue": "Doe"
 			},
 			"email": {
-				"cfgAttrValue": "ldap-email", "ldapValue": "john.doe@example.com"
+				"cfgAttrValue": "ldap-email", "ldapValue": "john.doe@email.ignore"
 			},
 			"login": {
 				"cfgAttrValue": "ldap-username", "ldapValue": "johndoe"

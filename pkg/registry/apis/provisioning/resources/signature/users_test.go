@@ -82,7 +82,7 @@ func TestLoadUsersOnceSigner_Sign(t *testing.T) {
 						},
 						"spec": map[string]interface{}{
 							"login": "johndoe",
-							"email": "john@example.com",
+							"email": "john@email.ignore",
 						},
 					},
 				},
@@ -94,7 +94,7 @@ func TestLoadUsersOnceSigner_Sign(t *testing.T) {
 			},
 			expectedSig: repository.CommitSignature{
 				Name:  "johndoe",
-				Email: "john@example.com",
+				Email: "john@email.ignore",
 				When:  updateTime,
 			},
 		},
@@ -108,7 +108,7 @@ func TestLoadUsersOnceSigner_Sign(t *testing.T) {
 						},
 						"spec": map[string]interface{}{
 							"login": "johndoe",
-							"email": "john@example.com",
+							"email": "john@email.ignore",
 						},
 					},
 				},
@@ -119,7 +119,7 @@ func TestLoadUsersOnceSigner_Sign(t *testing.T) {
 			},
 			expectedSig: repository.CommitSignature{
 				Name:  "johndoe",
-				Email: "john@example.com",
+				Email: "john@email.ignore",
 				When:  baseTime,
 			},
 		},
@@ -142,8 +142,8 @@ func TestLoadUsersOnceSigner_Sign(t *testing.T) {
 							"name": "user1",
 						},
 						"spec": map[string]interface{}{
-							"login": "john@example.com",
-							"email": "john@example.com",
+							"login": "john@email.ignore",
+							"email": "john@email.ignore",
 						},
 					},
 				},
@@ -154,7 +154,7 @@ func TestLoadUsersOnceSigner_Sign(t *testing.T) {
 				updatedTimestamp:  &updateTime,
 			},
 			expectedSig: repository.CommitSignature{
-				Name:  "john@example.com",
+				Name:  "john@email.ignore",
 				Email: "",
 				When:  updateTime,
 			},
@@ -223,7 +223,7 @@ func TestLoadUsersOnceSigner_Sign(t *testing.T) {
 							},
 							"spec": map[string]interface{}{
 								"login": "johndoe",
-								"email": "john@example.com",
+								"email": "john@email.ignore",
 							},
 						},
 					}
@@ -269,7 +269,7 @@ func TestLoadUsersOnceSigner_Sign(t *testing.T) {
 						},
 						"spec": map[string]interface{}{
 							"login": "johndoe",
-							"email": "john@example.com",
+							"email": "john@email.ignore",
 						},
 					},
 				},
@@ -281,7 +281,7 @@ func TestLoadUsersOnceSigner_Sign(t *testing.T) {
 			},
 			expectedSig: repository.CommitSignature{
 				Name:  "johndoe",
-				Email: "john@example.com",
+				Email: "john@email.ignore",
 				When:  baseTime,
 			},
 		},

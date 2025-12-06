@@ -156,7 +156,7 @@ export function createUserVariable(input: Partial<UserVariableModel> = {}): User
       value: {
         login: 'biggus-chungus',
         id: 0,
-        email: 'chungus@example.com',
+        email: 'chungus@email.ignore',
       },
     },
     ...input,

@@ -32,7 +32,7 @@ func TestUnstructuredToLegacyLibraryPanelDTO(t *testing.T) {
 		ID:    1,
 		UID:   "test-user-uid",
 		Login: "testuser",
-		Email: "test@example.com",
+		Email: "test@email.ignore",
 	}
 	userSvc.ExpectedListUsersByIdOrUid = []*user.User{testUser}
 

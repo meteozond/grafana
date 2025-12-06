@@ -20,21 +20,21 @@ func TestMutateOnCreate_LoginEmail(t *testing.T) {
 			inputUser: &iamv0alpha1.User{
 				Spec: iamv0alpha1.UserSpec{
 					Login: "Test.User",
-					Email: "Test.User@example.com",
+					Email: "Test.User@email.ignore",
 				},
 			},
 			expectedLogin: "test.user",
-			expectedEmail: "test.user@example.com",
+			expectedEmail: "test.user@email.ignore",
 		},
 		{
 			name: "only email provided",
 			inputUser: &iamv0alpha1.User{
 				Spec: iamv0alpha1.UserSpec{
-					Email: "Only.Email@example.com",
+					Email: "Only.Email@email.ignore",
 				},
 			},
-			expectedLogin: "only.email@example.com",
-			expectedEmail: "only.email@example.com",
+			expectedLogin: "only.email@email.ignore",
+			expectedEmail: "only.email@email.ignore",
 		},
 		{
 			name: "only login provided",
@@ -50,11 +50,11 @@ func TestMutateOnCreate_LoginEmail(t *testing.T) {
 			inputUser: &iamv0alpha1.User{
 				Spec: iamv0alpha1.UserSpec{
 					Login: "already.lower",
-					Email: "already.lower@example.com",
+					Email: "already.lower@email.ignore",
 				},
 			},
 			expectedLogin: "already.lower",
-			expectedEmail: "already.lower@example.com",
+			expectedEmail: "already.lower@email.ignore",
 		},
 		{
 			name: "both login and email are empty",

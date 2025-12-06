@@ -42,12 +42,12 @@ func TestGithubClient_GetCommits(t *testing.T) {
 									Message: github.Ptr("First commit"),
 									Author: &github.CommitAuthor{
 										Name:  github.Ptr("Test User"),
-										Email: github.Ptr("test@example.com"),
+										Email: github.Ptr("test@email.ignore"),
 										Date:  &github.Timestamp{Time: time.Date(2023, 1, 1, 12, 0, 0, 0, time.UTC)},
 									},
 									Committer: &github.CommitAuthor{
 										Name:  github.Ptr("Test User"),
-										Email: github.Ptr("test@example.com"),
+										Email: github.Ptr("test@email.ignore"),
 										Date:  &github.Timestamp{Time: time.Date(2023, 1, 1, 12, 0, 0, 0, time.UTC)},
 									},
 								},
@@ -66,12 +66,12 @@ func TestGithubClient_GetCommits(t *testing.T) {
 									Message: github.Ptr("Second commit"),
 									Author: &github.CommitAuthor{
 										Name:  github.Ptr("Another User"),
-										Email: github.Ptr("another@example.com"),
+										Email: github.Ptr("another@email.ignore"),
 										Date:  &github.Timestamp{Time: time.Date(2023, 1, 2, 12, 0, 0, 0, time.UTC)},
 									},
 									Committer: &github.CommitAuthor{
 										Name:  github.Ptr("Another User"),
-										Email: github.Ptr("another@example.com"),
+										Email: github.Ptr("another@email.ignore"),
 										Date:  &github.Timestamp{Time: time.Date(2023, 1, 2, 12, 0, 0, 0, time.UTC)},
 									},
 								},
@@ -169,12 +169,12 @@ func TestGithubClient_GetCommits(t *testing.T) {
 									Author: &github.CommitAuthor{
 										Name:  github.Ptr("Test User"),
 										Date:  &github.Timestamp{Time: time.Date(2023, 1, 1, 12, 0, 0, 0, time.UTC)},
-										Email: github.Ptr("test@example.com"),
+										Email: github.Ptr("test@email.ignore"),
 									},
 									Committer: &github.CommitAuthor{
 										Name:  github.Ptr("Test User"),
 										Date:  &github.Timestamp{Time: time.Date(2023, 1, 1, 12, 0, 0, 0, time.UTC)},
-										Email: github.Ptr("test@example.com"),
+										Email: github.Ptr("test@email.ignore"),
 									},
 								},
 								// Author is nil
@@ -191,7 +191,7 @@ func TestGithubClient_GetCommits(t *testing.T) {
 									Committer: &github.CommitAuthor{
 										Name:  github.Ptr("Another User"),
 										Date:  &github.Timestamp{Time: time.Date(2023, 1, 2, 12, 0, 0, 0, time.UTC)},
-										Email: github.Ptr("another@example.com"),
+										Email: github.Ptr("another@email.ignore"),
 									},
 								},
 								Author: &github.User{
@@ -258,7 +258,7 @@ func TestGithubClient_GetCommits(t *testing.T) {
 									Author: &github.CommitAuthor{
 										Name:  github.Ptr("Test User"),
 										Date:  &github.Timestamp{Time: time.Date(2023, 1, 1, 12, 0, 0, 0, time.UTC)},
-										Email: github.Ptr("test@example.com"),
+										Email: github.Ptr("test@email.ignore"),
 									},
 								},
 								Author: &github.User{

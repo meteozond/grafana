@@ -37,7 +37,7 @@ func createMockRequester(orgID, userID int64) identity.Requester {
 		OrgID:  orgID,
 		Login:  "testuser",
 		Name:   "Test User",
-		Email:  "test@example.com",
+		Email:  "test@email.ignore",
 	}
 }
 

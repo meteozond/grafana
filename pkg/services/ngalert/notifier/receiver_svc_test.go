@@ -326,7 +326,7 @@ func TestReceiverService_Delete(t *testing.T) {
 			name:        "delete receiver used by route fails",
 			user:        writer,
 			deleteUID:   legacy_storage.NameToUid("grafana-default-email"),
-			version:     "cd95627c75892a39", // Correct version for grafana-default-email.
+			version:     "848624ac7f448dec", // Correct version for grafana-default-email.
 			expectedErr: makeReceiverInUseErr(true, nil),
 		},
 		{
@@ -961,7 +961,7 @@ func TestReceiverService_UpdateReceiverName(t *testing.T) {
 	newReceiverName := "new-name"
 	slackIntegration := models.IntegrationGen(models.IntegrationMuts.WithName(receiverName), models.IntegrationMuts.WithValidConfig("slack"))()
 	baseReceiver := models.ReceiverGen(models.ReceiverMuts.WithName(receiverName), models.ReceiverMuts.WithIntegrations(slackIntegration))()
-	baseReceiver.Version = "cd95627c75892a39" // Correct version for grafana-default-email.
+	baseReceiver.Version = "848624ac7f448dec" // Correct version for grafana-default-email.
 	baseReceiver.Name = newReceiverName       // Done here instead of in a mutator so we keep the same uid.
 
 	t.Run("renames receiver and all its dependencies", func(t *testing.T) {
@@ -1836,7 +1836,7 @@ const defaultAlertmanagerConfigJSON = `
 				"type": "email",
 				"disableResolveMessage": false,
 				"settings": {
-					"addresses": "\u003cexample@email.com\u003e"
+					"addresses": "\u003cexample@email.ignore\u003e"
 				},
 				"secureFields": {}
 			}]
@@ -1882,10 +1882,10 @@ receivers:
         send_resolved: true
   - name: email-receiver
     email_configs:
-      - to: 'alerts@example.com'
-        from: 'grafana@example.com'
+      - to: 'alerts@email.ignore'
+        from: 'grafana@email.ignore'
         smarthost: 'smtp.gmail.com:587'
-        auth_username: 'grafana@example.com'
+        auth_username: 'grafana@email.ignore'
         auth_password: 'another-secret-password'
 `
 

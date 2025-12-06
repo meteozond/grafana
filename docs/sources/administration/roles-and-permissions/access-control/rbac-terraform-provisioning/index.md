@@ -113,7 +113,7 @@ You can't assign basic roles to teams. To grant team permissions, assign a fixed
 
 ```terraform
 resource "grafana_user" "editor_user" {
-  email    = "terraform_editor@example.com"
+  email    = "terraform_editor@email.ignore"
   login    = "terraform_editor_user"
   password = <TEST_PASSWORD>
 }
@@ -155,12 +155,12 @@ resource "grafana_role_assignment" "writers_team_fixed_role" {
 
 ```terraform
 resource "grafana_user" "editor_user_2" {
-  email    = "terraform_editor_2@example.com"
+  email    = "terraform_editor_2@email.ignore"
   login    = "terraform_editor_2_user"
   password = <TEST_PASSWORD>
 }
 resource "grafana_user" "editor_user_3" {
-  email    = "terraform_editor_3@example.com"
+  email    = "terraform_editor_3@email.ignore"
   login    = "terraform_editor_3_user"
   password = <TEST_PASSWORD>
 }

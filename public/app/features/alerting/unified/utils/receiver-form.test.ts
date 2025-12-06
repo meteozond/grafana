@@ -173,7 +173,7 @@ describe('formValuesToGrafanaReceiver', () => {
     __id: '__1',
     type: 'email',
     settings: {
-      to: 'test@example.com',
+      to: 'test@email.ignore',
     },
     secureFields: {},
     disableResolveMessage: false,
@@ -239,7 +239,7 @@ describe('formValuesToGrafanaReceiver', () => {
           uid: 'email-1',
           name: 'my-receiver',
           type: 'email',
-          settings: { to: 'test@example.com' },
+          settings: { to: 'test@email.ignore' },
           secureFields: {},
           disableResolveMessage: false,
         },
@@ -263,11 +263,11 @@ describe('formValuesToGrafanaReceiver', () => {
           __id: '__1',
           type: 'email',
           settings: {
-            to: 'test@example.com',
+            to: 'test@email.ignore',
             from: '', // empty string
             subject: undefined, // undefined
             body: null, // null
-            cc: 'cc@example.com',
+            cc: 'cc@email.ignore',
           },
           secureFields: {},
           disableResolveMessage: false,
@@ -280,8 +280,8 @@ describe('formValuesToGrafanaReceiver', () => {
         uid: 'email-1',
         type: 'email',
         settings: {
-          to: 'test@example.com',
-          from: 'old@example.com', // existing value that should be removed
+          to: 'test@email.ignore',
+          from: 'old@email.ignore', // existing value that should be removed
         },
         secureFields: {},
         disableResolveMessage: false,
@@ -298,8 +298,8 @@ describe('formValuesToGrafanaReceiver', () => {
           name: 'my-receiver',
           type: 'email',
           settings: {
-            to: 'test@example.com',
-            cc: 'cc@example.com',
+            to: 'test@email.ignore',
+            cc: 'cc@email.ignore',
           },
           secureFields: {},
           disableResolveMessage: false,

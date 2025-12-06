@@ -151,7 +151,7 @@ func TestUserSync_SyncUserHook(t *testing.T) {
 		ID:            100,
 		UID:           "scim_uid_100",
 		Login:         "scim.user.notadmin",
-		Email:         "scim.notadmin@example.com",
+		Email:         "scim.notadmin@email.ignore",
 		Name:          "SCIM NotAdmin",
 		IsProvisioned: true,
 		IsAdmin:       false,
@@ -162,7 +162,7 @@ func TestUserSync_SyncUserHook(t *testing.T) {
 		ID:            101,
 		UID:           "scim_uid_101",
 		Login:         "scim.user.isadmin",
-		Email:         "scim.isadmin@example.com",
+		Email:         "scim.isadmin@email.ignore",
 		Name:          "SCIM IsAdmin",
 		IsProvisioned: true,
 		IsAdmin:       true,
@@ -173,7 +173,7 @@ func TestUserSync_SyncUserHook(t *testing.T) {
 		ID:            102,
 		UID:           "nonscim_uid_102",
 		Login:         "nonscim.user",
-		Email:         "nonscim@example.com",
+		Email:         "nonscim@email.ignore",
 		Name:          "NonSCIM User",
 		IsProvisioned: false,
 		IsAdmin:       false,
@@ -647,7 +647,7 @@ func TestUserSync_SyncUserHook(t *testing.T) {
 					AuthenticatedBy: "saml",
 					ExternalUID:     "external_id_promote",            // Match AuthInfo for SCIM path
 					Login:           "saml.login. متفاوت",             // SAML sends different login
-					Email:           "saml.email. متفاوت@example.com", // SAML sends different email
+					Email:           "saml.email. متفاوت@email.ignore", // SAML sends different email
 					Name:            "SAML Name متفاوت",               // SAML sends different name
 					IsGrafanaAdmin:  ptrBool(true),                    // Key change: SAML says user IS admin
 					ClientParams: authn.ClientParams{
@@ -662,7 +662,7 @@ func TestUserSync_SyncUserHook(t *testing.T) {
 				UID:             scimUserNotAdminInitial.UID,
 				Type:            claims.TypeUser,
 				Login:           "saml.login. متفاوت",             // Reflects actual behavior: SAML input value persists
-				Email:           "saml.email. متفاوت@example.com", // Reflects actual behavior: SAML input value persists
+				Email:           "saml.email. متفاوت@email.ignore", // Reflects actual behavior: SAML input value persists
 				Name:            "SAML Name متفاوت",               // Reflects actual behavior: SAML input value persists
 				IsGrafanaAdmin:  ptrBool(true),                    // This SHOULD be updated
 				EmailVerified:   false,                            // Reflects actual behavior: becomes false
@@ -766,7 +766,7 @@ func TestUserSync_SyncUserHook(t *testing.T) {
 					AuthenticatedBy: "saml",
 					ExternalUID:     "external_id_other_attr",
 					Login:           "saml.login.new",             // SAML sends different login
-					Email:           "saml.email.new@example.com", // SAML sends different email
+					Email:           "saml.email.new@email.ignore", // SAML sends different email
 					Name:            "SAML Name New",              // SAML sends different name
 					IsGrafanaAdmin:  ptrBool(false),               // SAML says not admin (same as DB)
 					ClientParams: authn.ClientParams{
@@ -780,7 +780,7 @@ func TestUserSync_SyncUserHook(t *testing.T) {
 				UID:             scimUserNotAdminInitial.UID,
 				Type:            claims.TypeUser,
 				Login:           "saml.login.new",             // Reflects actual behavior: SAML input value persists
-				Email:           "saml.email.new@example.com", // Reflects actual behavior: SAML input value persists
+				Email:           "saml.email.new@email.ignore", // Reflects actual behavior: SAML input value persists
 				Name:            "SAML Name New",              // Reflects actual behavior: SAML input value persists
 				IsGrafanaAdmin:  ptrBool(false),               // Unchanged, matches DB
 				EmailVerified:   false,                        // Reflects actual behavior: becomes false
@@ -804,7 +804,7 @@ func TestUserSync_SyncUserHook(t *testing.T) {
 						expectedCmd := &user.UpdateUserCommand{
 							UserID:         nonScimUserInitial.ID,
 							IsGrafanaAdmin: ptrBool(true),
-							Email:          "nonscim.new.email@example.com",
+							Email:          "nonscim.new.email@email.ignore",
 							Login:          "", // Login not changing, so should be empty in cmd
 							Name:           "", // Name not changing, so should be empty in cmd
 						}
@@ -850,7 +850,7 @@ func TestUserSync_SyncUserHook(t *testing.T) {
 					AuthenticatedBy: "saml",
 					// No AuthID or ExternalUID for this non-SCIM path, will lookup by email/login
 					Login:          nonScimUserInitial.Login,        // Use initial login for lookup
-					Email:          "nonscim.new.email@example.com", // SAML sends new email
+					Email:          "nonscim.new.email@email.ignore", // SAML sends new email
 					Name:           nonScimUserInitial.Name,         // Name is same
 					IsGrafanaAdmin: ptrBool(true),                   // SAML promotes to admin
 					ClientParams: authn.ClientParams{
@@ -867,7 +867,7 @@ func TestUserSync_SyncUserHook(t *testing.T) {
 				UID:             nonScimUserInitial.UID,
 				Type:            claims.TypeUser,
 				Login:           nonScimUserInitial.Login,        // Login updated if it was in UpdateUserCommand
-				Email:           "nonscim.new.email@example.com", // Email updated
+				Email:           "nonscim.new.email@email.ignore", // Email updated
 				Name:            nonScimUserInitial.Name,         // Name updated if it was in UpdateUserCommand
 				IsGrafanaAdmin:  ptrBool(true),                   // IsAdmin updated
 				EmailVerified:   false,                           // Email changed, so should be unverified

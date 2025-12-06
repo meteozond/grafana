@@ -107,7 +107,7 @@ func TestFrontendLoggingEndpointGrafanaJavascriptAgent(t *testing.T) {
 	require.NoError(t, err)
 	t.Run("FrontendLoggingEndpointGrafanaJavascriptAgent", func(t *testing.T) {
 		user := frontendlogging.User{
-			Email: "test@example.com",
+			Email: "test@email.ignore",
 			ID:    "45",
 		}
 		meta := frontendlogging.Meta{

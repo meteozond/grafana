@@ -100,7 +100,7 @@
       "title-user-permission": "Användarbehörighet"
     },
     "kerberos": {
-      "username-message": "Använd formatet <1>user@EXAMPLE.COM</1>. Realm härleds från användarnamnet."
+      "username-message": "Använd formatet <1>user@email.ignore</1>. Realm härleds från användarnamnet."
     },
     "kerberos-advanced-settings": {
       "description-dns-lookup-kdc": "Ange om DNS \"SRV\"-poster ska användas för att hitta KDC:er och andra servrar för en realm. Standard är <1>{{default}}</1>.",

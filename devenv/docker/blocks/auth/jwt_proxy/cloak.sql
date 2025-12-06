@@ -1679,7 +1679,7 @@ COPY public.client_attributes (client_id, name, value) FROM stdin;
 09b79548-8426-4c0e-8e0b-7488467532c7	tls.client.certificate.bound.access.tokens	false
 09b79548-8426-4c0e-8e0b-7488467532c7	client_credentials.use_refresh_token	false
 09b79548-8426-4c0e-8e0b-7488467532c7	display.on.consent.screen	false
-09b79548-8426-4c0e-8e0b-7488467532c7	backchannel.logout.url	
+09b79548-8426-4c0e-8e0b-7488467532c7	backchannel.logout.url
 169f1dea-80f0-4a99-8509-9abb70ab0a5c	backchannel.logout.session.required	true
 169f1dea-80f0-4a99-8509-9abb70ab0a5c	backchannel.logout.revoke.offline.tokens	false
 169f1dea-80f0-4a99-8509-9abb70ab0a5c	saml.server.signature	false
@@ -3042,7 +3042,7 @@ master	60	300	60	\N	\N	\N	t	f	0	\N	master	1643820855	\N	f	f	f	f	EXTERNAL	1800	36
 --
 
 COPY public.realm_attribute (name, realm_id, value) FROM stdin;
-_browser_header.contentSecurityPolicyReportOnly	master	
+_browser_header.contentSecurityPolicyReportOnly	master
 _browser_header.xContentTypeOptions	master	nosniff
 _browser_header.xRobotsTag	master	none
 _browser_header.xFrameOptions	master	SAMEORIGIN
@@ -3061,7 +3061,7 @@ displayName	master	Keycloak
 displayNameHtml	master	<div class="kc-logo-text"><span>Keycloak</span></div>
 offlineSessionMaxLifespanEnabled	master	false
 offlineSessionMaxLifespan	master	5184000
-_browser_header.contentSecurityPolicyReportOnly	grafana	
+_browser_header.contentSecurityPolicyReportOnly	grafana
 _browser_header.xContentTypeOptions	grafana	nosniff
 _browser_header.xRobotsTag	grafana	none
 _browser_header.xFrameOptions	grafana	SAMEORIGIN
@@ -3081,7 +3081,7 @@ offlineSessionMaxLifespan	grafana	5184000
 actionTokenGeneratedByAdminLifespan	grafana	43200
 actionTokenGeneratedByUserLifespan	grafana	300
 webAuthnPolicyRpEntityName	grafana	keycloak
-webAuthnPolicyRpId	grafana	
+webAuthnPolicyRpId	grafana
 webAuthnPolicySignatureAlgorithms	grafana	ES256
 webAuthnPolicyAttestationConveyancePreference	grafana	not specified
 webAuthnPolicyAuthenticatorAttachment	grafana	not specified
@@ -3091,7 +3091,7 @@ webAuthnPolicyCreateTimeout	grafana	0
 webAuthnPolicyAvoidSameAuthenticatorRegister	grafana	false
 webAuthnPolicyRpEntityNamePasswordless	grafana	keycloak
 webAuthnPolicySignatureAlgorithmsPasswordless	grafana	ES256
-webAuthnPolicyRpIdPasswordless	grafana	
+webAuthnPolicyRpIdPasswordless	grafana
 webAuthnPolicyAttestationConveyancePreferencePasswordless	grafana	not specified
 webAuthnPolicyAuthenticatorAttachmentPasswordless	grafana	not specified
 webAuthnPolicyRequireResidentKeyPasswordless	grafana	not specified
@@ -3342,9 +3342,9 @@ COPY public.user_consent_client_scope (user_consent_id, scope_id) FROM stdin;
 COPY public.user_entity (id, email, email_constraint, email_verified, enabled, federation_link, first_name, last_name, realm_id, username, created_timestamp, service_account_client_link, not_before) FROM stdin;
 74e29604-ff35-42bb-a26d-4d0b81ef0917	\N	c8a5d425-4bad-4b76-8828-0e39bae03b67	f	t	\N	\N	\N	master	admin	1643820449683	\N	0
 6db3c5e5-b84b-4f9d-a7a8-8d05b03c929d	jwt-admin@example.org	jwt-admin@example.org	f	t	\N	Admin	JWT	grafana	jwt-admin	1657026796311	\N	0
-88692d07-bb9a-46cf-844c-7ff5c529cd04	jwt-editor@example.com	jwt-editor@example.com	f	t	\N	Editor	JWT	grafana	jwt-editor	1657026894275	\N	0
-8f58cbec-6e40-4bab-bff0-1c5ff899fe2e	jwt-viewer@example.com	jwt-viewer@example.com	f	t	\N	Viewer	JWT	grafana	jwt-viewer	1657026933578	\N	0
-1a85b7e0-4baa-420b-89f8-1cea43a540dd	jwt-grafanaadmin@example.com	jwt-grafanaadmin@example.com	t	t	\N	Grafanaadmin	JWT	grafana	jwt-grafanaadmin	1662480983434	\N	0
+88692d07-bb9a-46cf-844c-7ff5c529cd04	jwt-editor@email.ignore	jwt-editor@email.ignore	f	t	\N	Editor	JWT	grafana	jwt-editor	1657026894275	\N	0
+8f58cbec-6e40-4bab-bff0-1c5ff899fe2e	jwt-viewer@email.ignore	jwt-viewer@email.ignore	f	t	\N	Viewer	JWT	grafana	jwt-viewer	1657026933578	\N	0
+1a85b7e0-4baa-420b-89f8-1cea43a540dd	jwt-grafanaadmin@email.ignore	jwt-grafanaadmin@email.ignore	t	t	\N	Grafanaadmin	JWT	grafana	jwt-grafanaadmin	1662480983434	\N	0
 \.
 
 

@@ -244,7 +244,7 @@ Content-Type: application/json
     "name": "email receiver",
     "type": "email",
     "settings": {
-      "addresses": "<example@email.com>"
+      "addresses": "<example@email.ignore>"
     },
     "disableResolveMessage": false
   }

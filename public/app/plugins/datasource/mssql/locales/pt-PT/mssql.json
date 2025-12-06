@@ -100,7 +100,7 @@
       "title-user-permission": "Permissão de utilizador"
     },
     "kerberos": {
-      "username-message": "Utilize o formato <1>user@EXAMPLE.COM</1>. O âmbito é derivado do nome de utilizador."
+      "username-message": "Utilize o formato <1>user@email.ignore</1>. O âmbito é derivado do nome de utilizador."
     },
     "kerberos-advanced-settings": {
       "description-dns-lookup-kdc": "Indique se os registos DNS \"SRV\" devem ser utilizados para localizar os KDC e outros servidores para um âmbito. A predefinição é <1>{{default}}</1>.",

@@ -106,10 +106,10 @@ receivers:
         send_resolved: true
   - name: email-receiver
     email_configs:
-      - to: 'alerts@example.com'
-        from: 'grafana@example.com'
+      - to: 'alerts@email.ignore'
+        from: 'grafana@email.ignore'
         smarthost: 'smtp.gmail.com:587'
-        auth_username: 'grafana@example.com'
+        auth_username: 'grafana@email.ignore'
         auth_password: 'another-secret-password'`,
 			},
 		},

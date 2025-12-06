@@ -7,7 +7,7 @@
   },
   "spec": {
     "login": "example",
-    "email": "example@example.com",
+    "email": "example@email.ignore",
     "role": "Viewer"
   }
 }

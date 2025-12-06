@@ -655,7 +655,7 @@ var validConfig = `{
 				"name": "email receiver",
 				"type": "email",
 				"settings": {
-					"addresses": "<example@email.com>"
+					"addresses": "<example@email.ignore>"
 				}
 			}]
 		}]
@@ -681,7 +681,7 @@ var validConfigWithoutAutogen = `{
 				"name": "some email",
 				"type": "email",
 				"settings": {
-					"addresses": "<some@email.com>"
+					"addresses": "<some@email.ignore>"
 				}
 			}]
 		},{
@@ -690,7 +690,7 @@ var validConfigWithoutAutogen = `{
 				"name": "other email",
 				"type": "email",
 				"settings": {
-					"addresses": "<other@email.com>"
+					"addresses": "<other@email.ignore>"
 				}
 			}]
 		}]
@@ -730,7 +730,7 @@ var validConfigWithAutogen = `{
 				"name": "some email",
 				"type": "email",
 				"settings": {
-					"addresses": "<some@email.com>"
+					"addresses": "<some@email.ignore>"
 				}
 			}]
 		},{
@@ -739,7 +739,7 @@ var validConfigWithAutogen = `{
 				"name": "other email",
 				"type": "email",
 				"settings": {
-					"addresses": "<other@email.com>"
+					"addresses": "<other@email.ignore>"
 				}
 			}]
 		}]
